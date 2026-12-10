@@ -541,6 +541,27 @@ PREFILL_SPLIT_SPECS: tuple[PrefillSplitSpec, ...] = (
     ),
     # --- 2. Chunked prefill, budget deferral & retention policy ---
     PrefillSplitSpec(
+        id="chunk_fallback_survives_an_edit_before_the_nearest_state",
+        hash_block_size=64,
+        checkpoint_blocks=0,
+        checkpoint_alignment=None,
+        retention_interval=0,
+        prompt_len=900,
+        max_batched_tokens=192,
+        edited_tail=100,
+        expected_edited_hit=768,
+        expected_steps=(
+            (0, 192, None),
+            (192, 384, None),
+            (384, 576, None),
+            (576, 768, None),
+            (768, 832, None),
+            (832, 896, None),
+            (896, 900, None),
+        ),
+        expected_mamba_cached=(768, 832, 896),
+    ),
+    PrefillSplitSpec(
         id="fresh_chunked_prompt_keeps_fallback_for_first_edit",
         hash_block_size=64,
         checkpoint_blocks=0,

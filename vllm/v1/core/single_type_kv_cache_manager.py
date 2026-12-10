@@ -2636,8 +2636,11 @@ class MambaManager(SingleTypeKVCacheManager):
                 self.block_pool.num_hash_lookahead_tokens,
                 self.block_size,
             )
-            if fallback_boundary and num_tokens == fallback_boundary:
-                replay_boundaries = (*replay_boundaries, fallback_boundary)
+            if num_tokens > 0 and num_tokens in (
+                fallback_boundary,
+                request.mamba_chunk_fallback,
+            ):
+                replay_boundaries = (*replay_boundaries, num_tokens)
         num_cached_blocks_before = self.num_cached_block.get(request.request_id, 0)
         super().cache_blocks(
             request,
