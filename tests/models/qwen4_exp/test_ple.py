@@ -3,6 +3,7 @@
 
 import logging
 import os
+import sys
 from dataclasses import dataclass
 from itertools import accumulate
 from pathlib import Path
@@ -81,6 +82,7 @@ from vllm.models.qwen4_exp.nvidia.ngram_embedding import (
 )
 from vllm.models.qwen4_exp.nvidia.ple_layer import Qwen4ExpPLELayer
 from vllm.platforms import current_platform
+from vllm.utils import host_memory
 from vllm.utils.gpu_sync_debug import with_gpu_sync_check
 from vllm.utils.torch_utils import weak_ref_tensor
 from vllm.utils.vmm_driver import imex_channel_available
@@ -549,6 +551,44 @@ def test_nvfp4_ple_resolves_from_mixed_precision_quantized_layers():
         Qwen4ExpPLEEmbeddingMethod.from_quant_config(config, prefix),
         Qwen4ExpPLENvFp4EmbeddingMethod,
     )
+
+
+@pytest.mark.skipif(
+    sys.platform != "linux" or not current_platform.is_cuda(),
+    reason="Linux CUDA UVA required",
+)
+@pytest.mark.parametrize("failed_plane", ["weight", "weight_scale"])
+def test_nvfp4_ple_thp_fallback_per_plane(monkeypatch, failed_plane):
+    monkeypatch.setattr(
+        ngram_embedding_module,
+        "get_current_vllm_config_or_none",
+        lambda: SimpleNamespace(engram_config=EngramConfig(use_thp=True)),
+    )
+    # The rank-local test table has 4 x 160 values: 80 packed bytes and
+    # 10 group scales per row. Fail registration for exactly one plane.
+    failed_bytes = 4 * (80 if failed_plane == "weight" else 10)
+    driver = host_memory._cudart()
+    original_register = driver.cudaHostRegister
+    attempted = []
+
+    def register(ptr, nbytes, flags):
+        attempted.append(nbytes)
+        return 1 if nbytes == failed_bytes else original_register(ptr, nbytes, flags)
+
+    monkeypatch.setattr(driver, "cudaHostRegister", register)
+    module, tensors, codes, scales = _make_nvfp4_ngram_embedding(
+        monkeypatch, rank=1, device="cuda", pinned=True
+    )
+    module.load_weights(iter(tensors))
+    layer = module.ngram_embedding
+    layer.embedding_method.process_weights_after_loading(layer)
+    assert attempted == [4 * 80, 4 * 10]
+    assert layer.weight.is_pinned() and layer.weight_scale.is_pinned()
+
+    ids = torch.tensor([[3, 4], [7, 0]], device="cuda")
+    expected = _reference_nvfp4_ple(codes, scales)[ids.cpu()]
+    expected[ids.cpu() < 4] = 0
+    torch.testing.assert_close(layer._lookup(ids).cpu(), expected, atol=0, rtol=0)
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA is required")
@@ -1123,9 +1163,7 @@ def test_pinned_table_follows_use_thp(monkeypatch, register_fails, use_thp) -> N
         raising=False,
     )
     if register_fails:
-        monkeypatch.setattr(
-            torch.cuda.cudart(), "cudaHostRegister", lambda *_: SimpleNamespace(value=1)
-        )
+        monkeypatch.setattr(host_memory._cudart(), "cudaHostRegister", lambda *_: 1)
     # 64 MiB + 4 KiB of BF16: torch's caching host allocator would pin 128 MiB.
     num_embeddings, embedding_dim = (32 << 10) + 2, 1024
     embedding = Qwen4ExpPLEPinnedHostEmbedding.__new__(Qwen4ExpPLEPinnedHostEmbedding)
