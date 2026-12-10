@@ -1,0 +1,52 @@
+{
+  "mode": "body-buckets",
+  "revision": "ec22828e5c35e505b43c195133deb49a97e1c851",
+  "complete": false,
+  "tuning_buckets": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    768,
+    1024,
+    1280,
+    1536,
+    1792,
+    2048,
+    2560,
+    3072,
+    3584,
+    4096
+  ],
+  "input_to_head": [
+    8,
+    2048
+  ],
+  "memory_before": {
+    "allocated": 568424448,
+    "reserved": 603979776,
+    "peak_allocated": 572397568,
+    "device_free": 32417447936,
+    "device_total": 33670758400
+  },
+  "elapsed_s": 6.456911210902035,
+  "memory_after": {
+    "allocated": 572397568,
+    "reserved": 15848177664,
+    "peak_allocated": 8717998080,
+    "device_free": 17173250048,
+    "device_total": 33670758400
+  },
+  "additional_peak_allocated_bytes": 8149573632,
+  "error": {
+    "type": "KeyError",
+    "message": "0"
+  },
+  "gpu_model": "NVIDIA GeForce RTX 5090"
+}

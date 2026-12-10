@@ -1,0 +1,19 @@
+{
+  "existing_pr": {
+    "return_code": 1,
+    "summary": "1 failed, 86 passed, 4 warnings in 11.40s",
+    "failed_cases": [
+      "test_mamba_prefill_split_declarative_matrix[chunk_fallback_survives_an_edit_before_the_nearest_state]"
+    ],
+    "assertions": [
+      "E   AssertionError: assert 0 == 768",
+      "E    +  where 768 = PrefillSplitSpec(id='chunk_fallback_survives_an_edit_before_the_nearest_state', block_size=64, hash_block_size=64, che...00, None)), expected_deferred_steps=0, expected_mamba_cached=(768, 832, 896), edited_tail=100, expected_edited_hit=768).expected_edited_hit"
+    ]
+  },
+  "with_supplement": {
+    "return_code": 0,
+    "summary": "87 passed, 4 warnings in 11.39s",
+    "failed_cases": [],
+    "assertions": []
+  }
+}

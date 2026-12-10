@@ -1,0 +1,255 @@
+{
+  "source_commit": "4866a2afc47c08a8fa0164f7bc46d5a652ef585a",
+  "upstream_pr": "https://github.com/vllm-project/vllm/pull/73145",
+  "pr_head": "085c6e1bbd9bb4ccf1474aa362fc646e76478b9d",
+  "pr_diff_sha256": "b3fd08d7657221b5acfd0908a27b7693cde527993ffce2fa7a411871375a5cfe",
+  "trace_sha256": "ec007ccf5bb5335c5d35f3e30b7756b54982d9ad53ce92c6f8601f232e512d97",
+  "physical_block_tokens": 64,
+  "hash_unit_tokens": 64,
+  "pool_blocks": 13,
+  "supplement_sha256": "e559e99776753c6b83517f21589b38c4c22669954327a69d7e595d61d3441da6",
+  "chunk_tokens": 192,
+  "scope": "CPU metadata; one request at a time, one representative recurrent group, observed evictions counted, no MTP; pages sampled immediately after request release, not GPU resident bytes",
+  "variants": [
+    {
+      "mode": "sparse",
+      "totals": {
+        "matched_tokens": 128,
+        "uncached_input_tokens": 367,
+        "new_checkpoint_bindings": 3,
+        "detached_prefill_exports": 2,
+        "prefill_chunks": 4,
+        "evicted_pages": 3,
+        "evicted_recurrent_pages": 1,
+        "peak_hashed_pages_observed_after_free_in_one_session": 2
+      },
+      "turns": [
+        {
+          "session_id": "synthetic-short-guard",
+          "turn": 0,
+          "input_tokens": 140,
+          "output_tokens": 5,
+          "shared_input_tokens": 0,
+          "matched_tokens": 0,
+          "uncached_input_tokens": 140,
+          "recurrent_primary_hashed_pages_after_free": 1,
+          "new_checkpoint_bindings": 1,
+          "detached_prefill_exports": 1,
+          "prefill_chunks": 1,
+          "evicted_pages": 0,
+          "evicted_recurrent_pages": 0
+        },
+        {
+          "session_id": "synthetic-short-guard",
+          "turn": 1,
+          "input_tokens": 172,
+          "output_tokens": 5,
+          "shared_input_tokens": 68,
+          "matched_tokens": 0,
+          "uncached_input_tokens": 172,
+          "recurrent_primary_hashed_pages_after_free": 2,
+          "new_checkpoint_bindings": 2,
+          "detached_prefill_exports": 1,
+          "prefill_chunks": 2,
+          "evicted_pages": 3,
+          "evicted_recurrent_pages": 1
+        },
+        {
+          "session_id": "synthetic-short-guard",
+          "turn": 2,
+          "input_tokens": 183,
+          "output_tokens": 5,
+          "shared_input_tokens": 148,
+          "matched_tokens": 128,
+          "uncached_input_tokens": 55,
+          "recurrent_primary_hashed_pages_after_free": 2,
+          "new_checkpoint_bindings": 0,
+          "detached_prefill_exports": 0,
+          "prefill_chunks": 1,
+          "evicted_pages": 0,
+          "evicted_recurrent_pages": 0
+        }
+      ]
+    },
+    {
+      "mode": "dense",
+      "totals": {
+        "matched_tokens": 128,
+        "uncached_input_tokens": 367,
+        "new_checkpoint_bindings": 3,
+        "detached_prefill_exports": 2,
+        "prefill_chunks": 4,
+        "evicted_pages": 3,
+        "evicted_recurrent_pages": 1,
+        "peak_hashed_pages_observed_after_free_in_one_session": 2
+      },
+      "turns": [
+        {
+          "session_id": "synthetic-short-guard",
+          "turn": 0,
+          "input_tokens": 140,
+          "output_tokens": 5,
+          "shared_input_tokens": 0,
+          "matched_tokens": 0,
+          "uncached_input_tokens": 140,
+          "recurrent_primary_hashed_pages_after_free": 1,
+          "new_checkpoint_bindings": 1,
+          "detached_prefill_exports": 1,
+          "prefill_chunks": 1,
+          "evicted_pages": 0,
+          "evicted_recurrent_pages": 0
+        },
+        {
+          "session_id": "synthetic-short-guard",
+          "turn": 1,
+          "input_tokens": 172,
+          "output_tokens": 5,
+          "shared_input_tokens": 68,
+          "matched_tokens": 0,
+          "uncached_input_tokens": 172,
+          "recurrent_primary_hashed_pages_after_free": 2,
+          "new_checkpoint_bindings": 2,
+          "detached_prefill_exports": 1,
+          "prefill_chunks": 2,
+          "evicted_pages": 3,
+          "evicted_recurrent_pages": 1
+        },
+        {
+          "session_id": "synthetic-short-guard",
+          "turn": 2,
+          "input_tokens": 183,
+          "output_tokens": 5,
+          "shared_input_tokens": 148,
+          "matched_tokens": 128,
+          "uncached_input_tokens": 55,
+          "recurrent_primary_hashed_pages_after_free": 2,
+          "new_checkpoint_bindings": 0,
+          "detached_prefill_exports": 0,
+          "prefill_chunks": 1,
+          "evicted_pages": 0,
+          "evicted_recurrent_pages": 0
+        }
+      ]
+    },
+    {
+      "mode": "pr_73145",
+      "totals": {
+        "matched_tokens": 128,
+        "uncached_input_tokens": 367,
+        "new_checkpoint_bindings": 3,
+        "detached_prefill_exports": 2,
+        "prefill_chunks": 4,
+        "evicted_pages": 3,
+        "evicted_recurrent_pages": 1,
+        "peak_hashed_pages_observed_after_free_in_one_session": 2
+      },
+      "turns": [
+        {
+          "session_id": "synthetic-short-guard",
+          "turn": 0,
+          "input_tokens": 140,
+          "output_tokens": 5,
+          "shared_input_tokens": 0,
+          "matched_tokens": 0,
+          "uncached_input_tokens": 140,
+          "recurrent_primary_hashed_pages_after_free": 1,
+          "new_checkpoint_bindings": 1,
+          "detached_prefill_exports": 1,
+          "prefill_chunks": 1,
+          "evicted_pages": 0,
+          "evicted_recurrent_pages": 0
+        },
+        {
+          "session_id": "synthetic-short-guard",
+          "turn": 1,
+          "input_tokens": 172,
+          "output_tokens": 5,
+          "shared_input_tokens": 68,
+          "matched_tokens": 0,
+          "uncached_input_tokens": 172,
+          "recurrent_primary_hashed_pages_after_free": 2,
+          "new_checkpoint_bindings": 2,
+          "detached_prefill_exports": 1,
+          "prefill_chunks": 2,
+          "evicted_pages": 3,
+          "evicted_recurrent_pages": 1
+        },
+        {
+          "session_id": "synthetic-short-guard",
+          "turn": 2,
+          "input_tokens": 183,
+          "output_tokens": 5,
+          "shared_input_tokens": 148,
+          "matched_tokens": 128,
+          "uncached_input_tokens": 55,
+          "recurrent_primary_hashed_pages_after_free": 2,
+          "new_checkpoint_bindings": 0,
+          "detached_prefill_exports": 0,
+          "prefill_chunks": 1,
+          "evicted_pages": 0,
+          "evicted_recurrent_pages": 0
+        }
+      ]
+    },
+    {
+      "mode": "supplement",
+      "totals": {
+        "matched_tokens": 128,
+        "uncached_input_tokens": 367,
+        "new_checkpoint_bindings": 3,
+        "detached_prefill_exports": 2,
+        "prefill_chunks": 4,
+        "evicted_pages": 3,
+        "evicted_recurrent_pages": 1,
+        "peak_hashed_pages_observed_after_free_in_one_session": 2
+      },
+      "turns": [
+        {
+          "session_id": "synthetic-short-guard",
+          "turn": 0,
+          "input_tokens": 140,
+          "output_tokens": 5,
+          "shared_input_tokens": 0,
+          "matched_tokens": 0,
+          "uncached_input_tokens": 140,
+          "recurrent_primary_hashed_pages_after_free": 1,
+          "new_checkpoint_bindings": 1,
+          "detached_prefill_exports": 1,
+          "prefill_chunks": 1,
+          "evicted_pages": 0,
+          "evicted_recurrent_pages": 0
+        },
+        {
+          "session_id": "synthetic-short-guard",
+          "turn": 1,
+          "input_tokens": 172,
+          "output_tokens": 5,
+          "shared_input_tokens": 68,
+          "matched_tokens": 0,
+          "uncached_input_tokens": 172,
+          "recurrent_primary_hashed_pages_after_free": 2,
+          "new_checkpoint_bindings": 2,
+          "detached_prefill_exports": 1,
+          "prefill_chunks": 2,
+          "evicted_pages": 3,
+          "evicted_recurrent_pages": 1
+        },
+        {
+          "session_id": "synthetic-short-guard",
+          "turn": 2,
+          "input_tokens": 183,
+          "output_tokens": 5,
+          "shared_input_tokens": 148,
+          "matched_tokens": 128,
+          "uncached_input_tokens": 55,
+          "recurrent_primary_hashed_pages_after_free": 2,
+          "new_checkpoint_bindings": 0,
+          "detached_prefill_exports": 0,
+          "prefill_chunks": 1,
+          "evicted_pages": 0,
+          "evicted_recurrent_pages": 0
+        }
+      ]
+    }
+  ]
+}

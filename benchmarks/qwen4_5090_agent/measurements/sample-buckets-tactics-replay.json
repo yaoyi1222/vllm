@@ -1,0 +1,69 @@
+{
+  "mode": "replay",
+  "revision": "ec22828e5c35e505b43c195133deb49a97e1c851",
+  "complete": true,
+  "stored": [
+    {
+      "M": 1,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 2,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 4,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 8,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    }
+  ],
+  "replayed": {
+    "1": {
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1,
+      "top1": [
+        97511
+      ]
+    },
+    "2": {
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1,
+      "top1": [
+        97511,
+        14970
+      ]
+    },
+    "4": {
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1,
+      "top1": [
+        97511,
+        14970,
+        150608,
+        255
+      ]
+    },
+    "8": {
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1,
+      "top1": [
+        97511,
+        14970,
+        150608,
+        255,
+        15955,
+        62181,
+        65279,
+        47947
+      ]
+    }
+  },
+  "gpu_model": "NVIDIA GeForce RTX 5090"
+}
