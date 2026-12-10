@@ -730,6 +730,21 @@ class Scheduler(SchedulerInterface):
         )
         # Stop at the earliest mandatory position strictly inside the chunk.
         end = min((s for s in stops if start < s < end), default=end)
+        if start < end < fallback_boundary:
+            chunk_limit = self.scheduler_config.long_prefill_token_threshold
+            budget = min(
+                self.max_num_scheduled_tokens,
+                chunk_limit or self.max_num_scheduled_tokens,
+            )
+            stride = budget // block_size * block_size
+            # Keep at most one naturally reached grid point before the fallback.
+            # This only changes retention; it never splits the scheduled chunk.
+            if (
+                stride > block_size
+                and 0 < fallback_boundary - end <= stride
+                and end % stride == 0
+            ):
+                request.mamba_chunk_fallback = end
         return max(end - start, 0)
 
     def _get_local_prefix_cache_hit(
