@@ -13,6 +13,20 @@ UW SyFI's TraceLab v0.0.2 records coding sessions from Claude Code and Codex. It
 
 The main workload uses one cold request followed by two agent turns in each session. The six windows span both providers and three context bands. The second workload uses two 13-turn tool loops. Both selectors use fixed hashes over eligible windows. The manifests include the selection rules and source counts. The performance numbers apply to these slices.
 
+## Independently reproduced deployment rates
+
+Each number below is the median of three complete replays on the same RTX 5090. The throughput deployment was started from its portable recipe and the balanced deployment was measured in a separate, reverse-order repetition. Source checksums on the later stock control match the reference wheel. Performance of the unmodified server changed over time, so both stock controls are shown.
+
+| Output tokens/s including prefill and queueing | Initial stock | Later stock | Independent optimized run | Ratio to later stock |
+| --- | ---: | ---: | ---: | ---: |
+| Main workload, C1, balanced deployment | 87.48 | 96.68 | 139.49 | 1.44× |
+| Main workload, C4, throughput deployment | 100.15 | 137.18 | 201.59 | 1.47× |
+| Sustained tool loops, C1, balanced deployment | 131.34 | 140.21 | 189.69 | 1.35× |
+
+The C4 run reached 2.013× the initial stock result. A narrower diagnostic uses every turn whose recorded reuse target was positive and whose measured hits were zero in all three initial stock repetitions. Two turns met these criteria. Their 367 total output tokens divided by their aggregate request time gave 34.17 output tokens/s on initial stock, 45.33 on later stock and 168.93 on the balanced deployment.
+
+The archives contain the recipe, source patch, launcher, vLLM license and instructions. Both were used to start the pinned checkpoint on the experiment GPU. [Balanced deployment](deploy/balanced.tar.gz) · [C4 throughput deployment](deploy/throughput.tar.gz)
+
 ## Commands
 
 Extract the byte-for-byte experiment scripts from `reproducer.tar.gz` into a working directory inside the stated GPU image, with enough host memory for offloaded PLE tables. The model snapshot requires roughly 34 GB on disk. These commands use public files. Point `MODEL_DIR` to the local snapshot if it has already been downloaded.

@@ -1,0 +1,16 @@
+[
+  {
+    "archive": "balanced.tar.gz",
+    "sha256": "13c6d5f0bb457a976ea34cca1f9c916f270ebd9fb39565cabcd7d2e0bf3efc71",
+    "validated_run": "confirm-wide-b12x",
+    "independent_c1": 139.4932727090247,
+    "independent_c4": 191.95639541040308
+  },
+  {
+    "archive": "throughput.tar.gz",
+    "sha256": "31d2bfc3109f9da251748a10079d2a770ca55edbfd56f4657d20e5a8e2af2239",
+    "validated_run": "confirm-dense-13056",
+    "independent_c1": 134.1194801539348,
+    "independent_c4": 201.58637146002795
+  }
+]
