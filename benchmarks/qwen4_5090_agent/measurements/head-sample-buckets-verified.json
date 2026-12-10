@@ -1,0 +1,95 @@
+{
+  "mode": "sample-buckets",
+  "revision": "ec22828e5c35e505b43c195133deb49a97e1c851",
+  "complete": true,
+  "tuning_buckets": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "input_to_head": [
+    8,
+    2048
+  ],
+  "memory_before": {
+    "allocated": 568424448,
+    "reserved": 603979776,
+    "peak_allocated": 572397568,
+    "device_free": 32417447936,
+    "device_total": 33670758400
+  },
+  "elapsed_s": 0.6131259598769248,
+  "memory_after": {
+    "allocated": 572397568,
+    "reserved": 603979776,
+    "peak_allocated": 589199360,
+    "device_free": 32417447936,
+    "device_total": 33670758400
+  },
+  "additional_peak_allocated_bytes": 20774912,
+  "stored": [
+    {
+      "M": 1,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 2,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 4,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 8,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    }
+  ],
+  "replayed": {
+    "1": {
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1,
+      "top1": [
+        97511
+      ]
+    },
+    "2": {
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1,
+      "top1": [
+        97511,
+        14970
+      ]
+    },
+    "4": {
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1,
+      "top1": [
+        97511,
+        14970,
+        150608,
+        255
+      ]
+    },
+    "8": {
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1,
+      "top1": [
+        97511,
+        14970,
+        150608,
+        255,
+        15955,
+        62181,
+        65279,
+        47947
+      ]
+    }
+  },
+  "gpu_model": "NVIDIA GeForce RTX 5090"
+}

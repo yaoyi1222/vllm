@@ -1,0 +1,115 @@
+{
+  "stock-seed": {
+    "head_rows_and_winners": {},
+    "other_entries": 140
+  },
+  "community-head": {
+    "head_rows_and_winners": {
+      "1": [
+        "CutlassMxfp8GemmRunner",
+        1
+      ],
+      "2": [
+        "CutlassMxfp8GemmRunner",
+        1
+      ],
+      "4": [
+        "CutlassMxfp8GemmRunner",
+        1
+      ],
+      "8": [
+        "CutlassMxfp8GemmRunner",
+        1
+      ],
+      "16": [
+        "CutlassMxfp8GemmRunner",
+        1
+      ],
+      "32": [
+        "CutlassMxfp8GemmRunner",
+        1
+      ],
+      "64": [
+        "CutlassMxfp8GemmRunner",
+        1
+      ],
+      "128": [
+        "CutlassMxfp8GemmRunner",
+        3
+      ],
+      "256": [
+        "CutlassMxfp8GemmRunner",
+        4
+      ],
+      "512": [
+        "CutlassMxfp8GemmRunner",
+        4
+      ],
+      "768": [
+        "CutlassMxfp8GemmRunner",
+        4
+      ],
+      "1024": [
+        "CutlassMxfp8GemmRunner",
+        4
+      ],
+      "1280": [
+        "CutlassMxfp8GemmRunner",
+        4
+      ],
+      "1536": [
+        "CutlassMxfp8GemmRunner",
+        4
+      ],
+      "1792": [
+        "CutlassMxfp8GemmRunner",
+        4
+      ],
+      "2048": [
+        "CutlassMxfp8GemmRunner",
+        4
+      ],
+      "2560": [
+        "CutlassMxfp8GemmRunner",
+        4
+      ],
+      "3072": [
+        "CutlassMxfp8GemmRunner",
+        4
+      ],
+      "3584": [
+        "CutlassMxfp8GemmRunner",
+        4
+      ],
+      "4096": [
+        "CutlassMxfp8GemmRunner",
+        4
+      ]
+    },
+    "other_entries": 140,
+    "stock_other_entries_retained_with_same_winner": 140
+  },
+  "community-bounded": {
+    "head_rows_and_winners": {
+      "1": [
+        "CutlassMxfp8GemmRunner",
+        1
+      ],
+      "2": [
+        "CutlassMxfp8GemmRunner",
+        1
+      ],
+      "4": [
+        "CutlassMxfp8GemmRunner",
+        1
+      ],
+      "8": [
+        "CutlassMxfp8GemmRunner",
+        1
+      ]
+    },
+    "other_entries": 140,
+    "stock_other_entries_retained_with_same_winner": 140
+  },
+  "gpu_model": "NVIDIA GeForce RTX 5090"
+}

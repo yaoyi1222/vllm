@@ -1,0 +1,191 @@
+{
+  "mode": "body-buckets",
+  "revision": "ec22828e5c35e505b43c195133deb49a97e1c851",
+  "complete": true,
+  "tuning_buckets": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    768,
+    1024,
+    1280,
+    1536,
+    1792,
+    2048,
+    2560,
+    3072,
+    3584,
+    4096
+  ],
+  "input_to_head": [
+    8,
+    2048
+  ],
+  "memory_before": {
+    "allocated": 568424448,
+    "reserved": 603979776,
+    "peak_allocated": 572397568,
+    "device_free": 32417447936,
+    "device_total": 33670758400
+  },
+  "elapsed_s": 6.469106656033546,
+  "memory_after": {
+    "allocated": 572397568,
+    "reserved": 15848177664,
+    "peak_allocated": 8717998080,
+    "device_free": 17173250048,
+    "device_total": 33670758400
+  },
+  "additional_peak_allocated_bytes": 8149573632,
+  "stored": [
+    {
+      "M": 1,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 2,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 4,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 8,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 16,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 32,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 64,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1
+    },
+    {
+      "M": 128,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 3
+    },
+    {
+      "M": 256,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 4
+    },
+    {
+      "M": 512,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 4
+    },
+    {
+      "M": 768,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 4
+    },
+    {
+      "M": 1024,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 4
+    },
+    {
+      "M": 1280,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 4
+    },
+    {
+      "M": 1536,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 4
+    },
+    {
+      "M": 1792,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 4
+    },
+    {
+      "M": 2048,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 4
+    },
+    {
+      "M": 2560,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 4
+    },
+    {
+      "M": 3072,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 4
+    },
+    {
+      "M": 3584,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 4
+    },
+    {
+      "M": 4096,
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 4
+    }
+  ],
+  "replayed": {
+    "1": {
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1,
+      "top1": [
+        97511
+      ]
+    },
+    "2": {
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1,
+      "top1": [
+        97511,
+        14970
+      ]
+    },
+    "4": {
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1,
+      "top1": [
+        97511,
+        14970,
+        150608,
+        255
+      ]
+    },
+    "8": {
+      "runner": "CutlassMxfp8GemmRunner",
+      "tactic": 1,
+      "top1": [
+        97511,
+        14970,
+        150608,
+        255,
+        15955,
+        62181,
+        65279,
+        47947
+      ]
+    }
+  },
+  "gpu_model": "NVIDIA GeForce RTX 5090"
+}
