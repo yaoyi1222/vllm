@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 
+from types import SimpleNamespace
+from unittest.mock import Mock
+
 import pytest
 import torch
 
@@ -20,12 +23,79 @@ from vllm.model_executor.layers.mamba.checkpoint import (  # noqa: E402
     MambaPrefillCheckpointMetadata,
 )
 from vllm.model_executor.layers.mamba.gdn.qwen_gdn_linear_attn import (
+    QwenGatedDeltaNetAttention,
     fi_chunk_gated_delta_rule,
 )  # noqa: E402
 from vllm.v1.attention.backends.gdn_attn import (  # noqa: E402
     plan_flashinfer_checkpoints,
 )
 from vllm.v1.attention.backends.utils import NULL_BLOCK_ID  # noqa: E402
+
+
+@pytest.mark.parametrize("export_checkpoints", [False, True])
+@pytest.mark.parametrize(
+    ("batched", "scheduled", "can_dispatch_cp"),
+    [(4096, None, False), (8191, None, False), (8192, None, True), (4096, 8192, True)],
+)
+def test_flashinfer_prefill_warmup_routes(
+    monkeypatch, export_checkpoints, batched, scheduled, can_dispatch_cp
+):
+    from vllm.model_executor.layers.mamba.gdn import qwen_gdn_linear_attn as gdn
+
+    prepared = torch.zeros(64, 1, 2)
+    monkeypatch.setattr(gdn, "fused_post_conv_prep", lambda **kwargs: (prepared,) * 5)
+    manager = Mock()
+    manager.get_simultaneous.return_value = (torch.zeros(1, 1, 2, 2),)
+    monkeypatch.setattr(gdn, "current_workspace_manager", lambda: manager)
+    prefill = Mock()
+    monkeypatch.setattr(gdn, "fi_chunk_gated_delta_rule", prefill)
+    layer = SimpleNamespace(
+        prefix="test",
+        tp_size=1,
+        num_k_heads=1,
+        num_v_heads=1,
+        head_k_dim=2,
+        head_v_dim=2,
+        A_log=None,
+        dt_bias=None,
+        beta_scale=1,
+        _prefill_kernels_warmed_up=False,
+        _exports_checkpoints=export_checkpoints,
+        _checkpoint_buffer_spec=None,
+        gdn_prefill_backend="flashinfer",
+        get_state_dtype=lambda: (torch.float32, torch.float32),
+        vllm_config=SimpleNamespace(
+            scheduler_config=SimpleNamespace(
+                max_num_batched_tokens=batched, max_num_scheduled_tokens=scheduled
+            )
+        ),
+        chunk_gated_delta_rule=Mock(),
+    )
+    layer._warmup_flashinfer_prefill_variants = (
+        QwenGatedDeltaNetAttention._warmup_flashinfer_prefill_variants.__get__(layer)
+    )
+    QwenGatedDeltaNetAttention._warmup_prefill_kernels(layer, prepared, 0)
+    layer.chunk_gated_delta_rule.assert_not_called()
+    expected = {(False, True, False, False)}
+    if export_checkpoints:
+        expected.update([(False, True, True, False), (False, True, True, True)])
+    if can_dispatch_cp:
+        for cp in ("auto", False):
+            expected.add((cp, False, False, False))
+            if export_checkpoints:
+                expected.add((cp, False, True, False))
+    calls = [call.kwargs for call in prefill.call_args_list]
+    assert all(c["state_indices"] is not None for c in calls)
+    assert len(calls) == len(expected)
+    assert {
+        (
+            c["use_cp"],
+            c["output_state_indices"] is not None,
+            c["state_checkpoints"] is not None,
+            c["checkpoint_state_indices"] is not None,
+        )
+        for c in calls
+    } == expected
 
 
 def test_flashinfer_gdn_prefill_passes_cu_seqlens_through(monkeypatch):
