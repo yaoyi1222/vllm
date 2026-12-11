@@ -3,6 +3,7 @@
 
 from collections.abc import Generator
 from typing import Any, cast
+from unittest.mock import MagicMock
 
 import pytest
 from transformers import AutoTokenizer, PythonBackend, TokenizersBackend
@@ -92,6 +93,36 @@ def _run_incremental_decode(
         output_text += detokenizer.get_next_output_text(finished, delta=True)
 
     return output_text, detokenizer.output_token_ids
+
+
+@pytest.mark.parametrize(
+    ("skip", "spaces", "expected"),
+    [
+        (False, False, "a<REG><SPECIAL>b"),
+        (False, True, "a <REG> <SPECIAL> b"),
+        (True, False, "a<REG>b"),
+        (True, True, "a <REG> b"),
+    ],
+)
+def test_slow_detokenizer_prepares_added_tokens_once(skip, spaces, expected):
+    tokenizer = MagicMock()
+    tokenizer.is_fast = False
+    tokenizer.__len__.return_value = 4
+    tokenizer.all_special_tokens = ["<SPECIAL>"]
+    tokenizer.get_added_vocab.return_value = {"<REG>": 1, "<SPECIAL>": 2}
+    pieces = ["a", "<REG>", "<SPECIAL>", "b"]
+    tokenizer.convert_ids_to_tokens.side_effect = lambda ids, skip_special_tokens: [
+        pieces[i] for i in ids if not skip_special_tokens or i != 2
+    ]
+    # Added tokens retain their literal text, even when ordinary tokens are
+    # transformed by the tokenizer's string converter.
+    tokenizer.convert_tokens_to_string.side_effect = lambda toks: "".join(toks).lower()
+    text, ids = _run_incremental_decode(
+        tokenizer, [0, 1, 2, 3], skip, 0, spaces, fast=False
+    )
+    assert text == expected
+    assert ids == [0, 1, 2, 3]
+    tokenizer.get_added_vocab.assert_called_once_with()
 
 
 @pytest.fixture

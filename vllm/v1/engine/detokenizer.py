@@ -14,6 +14,7 @@ from vllm.tokenizers.detokenizer_utils import (
     INITIAL_INCREMENTAL_DETOKENIZATION_OFFSET,
     convert_prompt_ids_to_tokens,
     detokenize_incrementally,
+    get_tokens_to_string,
 )
 from vllm.utils import length_from_prompt_token_ids_or_embeds
 from vllm.utils.gc_utils import gc_untrack, untracked_list
@@ -340,6 +341,9 @@ class SlowIncrementalDetokenizer(BaseIncrementalDetokenizer):
 
         self.skip_special_tokens = params.skip_special_tokens
         self.spaces_between_special_tokens = params.spaces_between_special_tokens
+        self._tokens_to_string = get_tokens_to_string(
+            tokenizer, self.skip_special_tokens, self.spaces_between_special_tokens
+        )
 
     @property
     def output_token_ids(self) -> list[int]:
@@ -359,6 +363,7 @@ class SlowIncrementalDetokenizer(BaseIncrementalDetokenizer):
             read_offset=self.read_offset,
             skip_special_tokens=self.skip_special_tokens,
             spaces_between_special_tokens=self.spaces_between_special_tokens,
+            tokens_to_string=self._tokens_to_string,
         )
 
         self.tokens.extend(new_tokens)
