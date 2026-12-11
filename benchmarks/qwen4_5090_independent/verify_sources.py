@@ -27,7 +27,9 @@ def main():
     arms = {"attention": {"attention": commits["attention"]}, "gdn": {"gdn": commits["gdn"]},
             "tokenizer": {"tokenizer": commits["tokenizer"]}, "stock-repeat": {},
             "attention-v2": {"attention": v2}, "stock-long-repeat": {},
-            "combined": {**commits, "attention": v2}, "combined-reviewed": commits}
+            "combined": {**commits, "attention": v2}, "combined-reviewed": commits,
+            "combined-reviewed-repeat": commits, "attention-v2-quality": {"attention": v2},
+            "scheduler-base": {}, "scheduler-cap2176": {}}
     verified = {}
     for arm, changes in arms.items():
         evidence = args.results / f"{arm}-sha256.txt"

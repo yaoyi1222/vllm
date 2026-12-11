@@ -11,7 +11,7 @@ if [[ "$label" == stock-long-repeat && -f profiling/capture-requested && ! -f pr
 fi
 exec 8>/tmp/qwen-independent-arm.lock
 flock -n 8
-if [[ "$label" == combined && -f profiling/hotspots/probe_hc_down.py ]]; then
+if [[ "${HC_PREFILL_PROBE:-0}" == 1 ]]; then
   if ! flock -w 120 /tmp/qwen-independent-gpu.lock python3 profiling/hotspots/probe_hc_down.py \
       --out profiling/hotspots/hc-down-probe.json >profiling/hotspots/hc-down-probe.log 2>&1; then
     echo "Inspect the HC prefill operator probe log." >&2

@@ -20,6 +20,7 @@ if [[ "${SKIP_C4:-0}" != 1 ]]; then
   python3 bench.py run --trace agent.jsonl --workload-kind tracelab-shapes \
     --concurrency 4 --rounds 3 --out "results/$label-c4.json"
 fi
+if [[ "${C4_ONLY:-0}" == 1 ]]; then exit 0; fi
 if [[ "${THROUGHPUT_ONLY:-0}" == 1 ]]; then
   exec python3 bench.py run --trace agent.jsonl --workload-kind tracelab-shapes \
     --concurrency 1 --rounds 3 --out "results/$label-c1.json"
