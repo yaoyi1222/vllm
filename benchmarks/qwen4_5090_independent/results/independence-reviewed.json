@@ -1,1 +1,54 @@
-{"official_base":"a7969e711d0c399ab6e652d833873969d54ad5e4","heads":{"attention":"f869c66b8129f95fa9457b20b6ffb6934f304a50","gdn":"053b2c36b79d370cd9d8c5dbc73ee4773a67cdee","tokenizer":"556a5b1877fdca7c18c5d1e4deca02f23736d882","startup":"8399289281f7bcccde39972e45eb4b70493c16ba"},"pairwise_merge_bases":"a7969e711d0c399ab6e652d833873969d54ad5e4","tested_trees":{"a7969e711d0c399ab6e652d833873969d54ad5e4":{"valid_orders":24,"final_files":{"tests/kernels/mamba/test_gdn_fused_mtp.py":"33efefc9fa34b77426c227b23e2f5dbc2a21d469210eb0010f0b34bc44002adb","tests/kernels/mamba/test_gdn_prefill_flashinfer.py":"95d517f82b21f752c22eeed96775f980617fa0bb37c0383ca5d9b66b396cfded","tests/models/qwen4_exp/test_qsa_reference.py":"b1e7b257689a16a4b5964c1961dcae4cad55f524604b66130014e75fa96d4a99","tests/tokenizers_/test_detokenize.py":"23e409b52a522d3b43c91af5576097dddf8bee96715c1ec29a3527120c5c51cd","vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py":"9ea7bf8243c9d48afd91adef599528ffd3957fabff22f5de7efa88c40549a711","vllm/model_executor/layers/mamba/ops/causal_conv1d.py":"e49cf8aebe873d5592ee2b78d6bd7213b9ed1dcefd74e05fd1ea1335bde8ab3a","vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py":"00c9b0f01b0e87e4047631c7d231faf7944d24b768b9524efbdd168ed3cb7dc8","vllm/tokenizers/detokenizer_utils.py":"1a99f68f2d07666ad4c443c59bed14622e42894559daf659412a563bd42c3441","vllm/v1/engine/detokenizer.py":"1eddea69c0b876da0645773bd9e47eea845c92162a658dc2ea896c15bab4ef21"}},"b94097132064dde40977bb3fd8d4dc211c30f623":{"valid_orders":24,"final_files":{"tests/kernels/mamba/test_gdn_fused_mtp.py":"33efefc9fa34b77426c227b23e2f5dbc2a21d469210eb0010f0b34bc44002adb","tests/kernels/mamba/test_gdn_prefill_flashinfer.py":"95d517f82b21f752c22eeed96775f980617fa0bb37c0383ca5d9b66b396cfded","tests/models/qwen4_exp/test_qsa_reference.py":"ed7a99125458b75f7620707e95585c7e86f7dcffa23ec851e0c7b439c022a950","tests/tokenizers_/test_detokenize.py":"23e409b52a522d3b43c91af5576097dddf8bee96715c1ec29a3527120c5c51cd","vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py":"9ea7bf8243c9d48afd91adef599528ffd3957fabff22f5de7efa88c40549a711","vllm/model_executor/layers/mamba/ops/causal_conv1d.py":"e49cf8aebe873d5592ee2b78d6bd7213b9ed1dcefd74e05fd1ea1335bde8ab3a","vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py":"00c9b0f01b0e87e4047631c7d231faf7944d24b768b9524efbdd168ed3cb7dc8","vllm/tokenizers/detokenizer_utils.py":"1a99f68f2d07666ad4c443c59bed14622e42894559daf659412a563bd42c3441","vllm/v1/engine/detokenizer.py":"1eddea69c0b876da0645773bd9e47eea845c92162a658dc2ea896c15bab4ef21"}},"4b924cae38be8bc3c8e88b07a27ebd3e81de8471":{"valid_orders":24,"final_files":{"tests/kernels/mamba/test_gdn_fused_mtp.py":"33efefc9fa34b77426c227b23e2f5dbc2a21d469210eb0010f0b34bc44002adb","tests/kernels/mamba/test_gdn_prefill_flashinfer.py":"95d517f82b21f752c22eeed96775f980617fa0bb37c0383ca5d9b66b396cfded","tests/models/qwen4_exp/test_qsa_reference.py":"ed7a99125458b75f7620707e95585c7e86f7dcffa23ec851e0c7b439c022a950","tests/tokenizers_/test_detokenize.py":"23e409b52a522d3b43c91af5576097dddf8bee96715c1ec29a3527120c5c51cd","vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py":"9ea7bf8243c9d48afd91adef599528ffd3957fabff22f5de7efa88c40549a711","vllm/model_executor/layers/mamba/ops/causal_conv1d.py":"e49cf8aebe873d5592ee2b78d6bd7213b9ed1dcefd74e05fd1ea1335bde8ab3a","vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py":"00c9b0f01b0e87e4047631c7d231faf7944d24b768b9524efbdd168ed3cb7dc8","vllm/tokenizers/detokenizer_utils.py":"1a99f68f2d07666ad4c443c59bed14622e42894559daf659412a563bd42c3441","vllm/v1/engine/detokenizer.py":"1eddea69c0b876da0645773bd9e47eea845c92162a658dc2ea896c15bab4ef21"}}}}
+{
+  "official_base": "a7969e711d0c399ab6e652d833873969d54ad5e4",
+  "heads": {
+    "attention": "f869c66b8129f95fa9457b20b6ffb6934f304a50",
+    "gdn": "053b2c36b79d370cd9d8c5dbc73ee4773a67cdee",
+    "tokenizer": "556a5b1877fdca7c18c5d1e4deca02f23736d882",
+    "startup": "8399289281f7bcccde39972e45eb4b70493c16ba"
+  },
+  "pairwise_merge_bases": "a7969e711d0c399ab6e652d833873969d54ad5e4",
+  "tested_trees": {
+    "a7969e711d0c399ab6e652d833873969d54ad5e4": {
+      "valid_orders": 24,
+      "final_files": {
+        "tests/kernels/mamba/test_gdn_fused_mtp.py": "33efefc9fa34b77426c227b23e2f5dbc2a21d469210eb0010f0b34bc44002adb",
+        "tests/kernels/mamba/test_gdn_prefill_flashinfer.py": "95d517f82b21f752c22eeed96775f980617fa0bb37c0383ca5d9b66b396cfded",
+        "tests/models/qwen4_exp/test_qsa_reference.py": "b1e7b257689a16a4b5964c1961dcae4cad55f524604b66130014e75fa96d4a99",
+        "tests/tokenizers_/test_detokenize.py": "23e409b52a522d3b43c91af5576097dddf8bee96715c1ec29a3527120c5c51cd",
+        "vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py": "9ea7bf8243c9d48afd91adef599528ffd3957fabff22f5de7efa88c40549a711",
+        "vllm/model_executor/layers/mamba/ops/causal_conv1d.py": "e49cf8aebe873d5592ee2b78d6bd7213b9ed1dcefd74e05fd1ea1335bde8ab3a",
+        "vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py": "00c9b0f01b0e87e4047631c7d231faf7944d24b768b9524efbdd168ed3cb7dc8",
+        "vllm/tokenizers/detokenizer_utils.py": "1a99f68f2d07666ad4c443c59bed14622e42894559daf659412a563bd42c3441",
+        "vllm/v1/engine/detokenizer.py": "1eddea69c0b876da0645773bd9e47eea845c92162a658dc2ea896c15bab4ef21"
+      }
+    },
+    "b94097132064dde40977bb3fd8d4dc211c30f623": {
+      "valid_orders": 24,
+      "final_files": {
+        "tests/kernels/mamba/test_gdn_fused_mtp.py": "33efefc9fa34b77426c227b23e2f5dbc2a21d469210eb0010f0b34bc44002adb",
+        "tests/kernels/mamba/test_gdn_prefill_flashinfer.py": "95d517f82b21f752c22eeed96775f980617fa0bb37c0383ca5d9b66b396cfded",
+        "tests/models/qwen4_exp/test_qsa_reference.py": "ed7a99125458b75f7620707e95585c7e86f7dcffa23ec851e0c7b439c022a950",
+        "tests/tokenizers_/test_detokenize.py": "23e409b52a522d3b43c91af5576097dddf8bee96715c1ec29a3527120c5c51cd",
+        "vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py": "9ea7bf8243c9d48afd91adef599528ffd3957fabff22f5de7efa88c40549a711",
+        "vllm/model_executor/layers/mamba/ops/causal_conv1d.py": "e49cf8aebe873d5592ee2b78d6bd7213b9ed1dcefd74e05fd1ea1335bde8ab3a",
+        "vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py": "00c9b0f01b0e87e4047631c7d231faf7944d24b768b9524efbdd168ed3cb7dc8",
+        "vllm/tokenizers/detokenizer_utils.py": "1a99f68f2d07666ad4c443c59bed14622e42894559daf659412a563bd42c3441",
+        "vllm/v1/engine/detokenizer.py": "1eddea69c0b876da0645773bd9e47eea845c92162a658dc2ea896c15bab4ef21"
+      }
+    },
+    "4b924cae38be8bc3c8e88b07a27ebd3e81de8471": {
+      "valid_orders": 24,
+      "final_files": {
+        "tests/kernels/mamba/test_gdn_fused_mtp.py": "33efefc9fa34b77426c227b23e2f5dbc2a21d469210eb0010f0b34bc44002adb",
+        "tests/kernels/mamba/test_gdn_prefill_flashinfer.py": "95d517f82b21f752c22eeed96775f980617fa0bb37c0383ca5d9b66b396cfded",
+        "tests/models/qwen4_exp/test_qsa_reference.py": "ed7a99125458b75f7620707e95585c7e86f7dcffa23ec851e0c7b439c022a950",
+        "tests/tokenizers_/test_detokenize.py": "23e409b52a522d3b43c91af5576097dddf8bee96715c1ec29a3527120c5c51cd",
+        "vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py": "9ea7bf8243c9d48afd91adef599528ffd3957fabff22f5de7efa88c40549a711",
+        "vllm/model_executor/layers/mamba/ops/causal_conv1d.py": "e49cf8aebe873d5592ee2b78d6bd7213b9ed1dcefd74e05fd1ea1335bde8ab3a",
+        "vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py": "00c9b0f01b0e87e4047631c7d231faf7944d24b768b9524efbdd168ed3cb7dc8",
+        "vllm/tokenizers/detokenizer_utils.py": "1a99f68f2d07666ad4c443c59bed14622e42894559daf659412a563bd42c3441",
+        "vllm/v1/engine/detokenizer.py": "1eddea69c0b876da0645773bd9e47eea845c92162a658dc2ea896c15bab4ef21"
+      }
+    }
+  }
+}

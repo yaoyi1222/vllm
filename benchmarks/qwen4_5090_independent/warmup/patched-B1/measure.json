@@ -1,0 +1,59 @@
+{
+  "after_first_request_objects": [
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_431fa3e8d88d1f36a6ae0647.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_b103316577c926c78decfa88.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_b5331ce3849bd5d29fae120e.o"
+  ],
+  "before_launch_objects": [],
+  "cache_root": "/workspace/independent/warmup/patched-B1/.cache/flashinfer",
+  "command": [
+    "bash",
+    "start_server.sh",
+    "--max-num-batched-tokens",
+    "4096"
+  ],
+  "compilations": [
+    {
+      "after_start_s": 63.96273439005017,
+      "kernel": "_FullyFusedDeltaRuleSm120_431fa3e8d88d1f36a6ae0647"
+    },
+    {
+      "after_start_s": 83.57678804406896,
+      "kernel": "_FullyFusedDeltaRuleSm120_b103316577c926c78decfa88"
+    },
+    {
+      "after_start_s": 100.71849071304314,
+      "kernel": "_FullyFusedDeltaRuleSm120_b5331ce3849bd5d29fae120e"
+    }
+  ],
+  "completed": true,
+  "copied_files": 228,
+  "cuda_initialized_in_probe": false,
+  "excluded_modules": [
+    "/workspace/independent/warmup/flashinfer-seed/0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl"
+  ],
+  "first_token_after_ready_s": 0.4669546210207045,
+  "first_token_after_start_s": 144.02872435899917,
+  "first_token_id": 561,
+  "flashinfer_version": "0.7.6.post1",
+  "gdn_sha256": "df5f61efc93c92f30b7476baf404000d1d4787c4a3d462e9833991b5e667a916",
+  "gdn_source": "/workspace/independent/warmup/patched/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
+  "jit_dir": "/workspace/independent/warmup/patched-B1/.cache/flashinfer/0.7.6.post1/120f/cached_ops",
+  "prompt_sha256": "24db92a0213f97cab5fc1c9aa492f9943b875eddac80edfb05a1ceffc8e9c172",
+  "prompt_source": "/workspace/independent/agent.jsonl",
+  "prompt_tokens": 13365,
+  "ready_after_start_s": 143.56176973797847,
+  "ready_objects": [
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_431fa3e8d88d1f36a6ae0647.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_b103316577c926c78decfa88.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_b5331ce3849bd5d29fae120e.o"
+  ],
+  "request_ttft_s": 0.4650730629218742,
+  "seed": "/workspace/independent/warmup/flashinfer-seed",
+  "trace_first_row_tokens": 13365,
+  "trace_session_id": "claude:205f6c8c-09c4-4b34-394f-94365506967d",
+  "trace_sha256": "35351310282fe98d51049cfccbcfd7407f16241265037b33a4068a29308628e1",
+  "trace_turn": 0,
+  "vllm_package": "/workspace/independent/warmup/patched/vllm/__init__.py",
+  "weights_loaded_after_start_s": 62.68791044305544
+}

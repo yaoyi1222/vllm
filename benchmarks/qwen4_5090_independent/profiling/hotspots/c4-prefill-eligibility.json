@@ -1,0 +1,71 @@
+{
+  "request_count": 18,
+  "client_pending_first_token_wall_seconds_by_concurrency": {
+    "unprofiled_control": {
+      "0": 6.812600373,
+      "1": 22.453566607,
+      "2": 4.898469401,
+      "3": 1.107735857,
+      "4": 2.283794633
+    },
+    "profiled": {
+      "0": 8.029615564,
+      "1": 28.653630958,
+      "2": 6.8209656,
+      "3": 1.2401123760000001,
+      "4": 16.910028516
+    }
+  },
+  "step_counts": {
+    "prefill_steps": 180,
+    "guard_0ms:context_1:queued_before_first_1:admitted_before_first_1": 125,
+    "guard_5ms:context_1:queued_before_first_0:admitted_before_first_0": 13,
+    "guard_0ms:context_1:queued_before_first_4:admitted_before_first_1": 11,
+    "guard_5ms:context_1:queued_before_first_1:admitted_before_first_1": 113,
+    "guard_5ms:context_1:queued_before_first_4:admitted_before_first_1": 10,
+    "guard_0ms:context_1:queued_before_first_4:admitted_before_first_2": 2,
+    "guard_0ms:context_1:queued_before_first_3:admitted_before_first_1": 6,
+    "guard_5ms:context_1:queued_before_first_3:admitted_before_first_1": 7,
+    "guard_0ms:context_2:queued_before_first_4:admitted_before_first_2": 1,
+    "guard_5ms:context_2:queued_before_first_4:admitted_before_first_1": 1,
+    "guard_5ms:context_1:queued_before_first_4:admitted_before_first_2": 1,
+    "guard_0ms:context_2:queued_before_first_3:admitted_before_first_2": 1,
+    "guard_5ms:context_2:queued_before_first_3:admitted_before_first_1": 1,
+    "guard_0ms:context_1:queued_before_first_3:admitted_before_first_2": 1,
+    "guard_5ms:context_1:queued_before_first_3:admitted_before_first_2": 1,
+    "guard_0ms:context_1:queued_before_first_2:admitted_before_first_1": 30,
+    "guard_5ms:context_1:queued_before_first_2:admitted_before_first_1": 31,
+    "guard_0ms:context_1:queued_before_first_2:admitted_before_first_2": 2,
+    "guard_0ms:context_2:queued_before_first_2:admitted_before_first_2": 1,
+    "guard_5ms:context_2:queued_before_first_1:admitted_before_first_1": 1,
+    "guard_5ms:context_1:queued_before_first_2:admitted_before_first_2": 1
+  },
+  "prefill_rows": {
+    "guard_0ms:context_1:queued_before_first_1:admitted_before_first_1": 386325,
+    "guard_5ms:context_1:queued_before_first_0:admitted_before_first_0": 36637,
+    "guard_0ms:context_1:queued_before_first_4:admitted_before_first_1": 36213,
+    "guard_5ms:context_1:queued_before_first_1:admitted_before_first_1": 352952,
+    "guard_5ms:context_1:queued_before_first_4:admitted_before_first_1": 32949,
+    "guard_0ms:context_1:queued_before_first_4:admitted_before_first_2": 6528,
+    "guard_0ms:context_1:queued_before_first_3:admitted_before_first_1": 19584,
+    "guard_5ms:context_1:queued_before_first_3:admitted_before_first_1": 22848,
+    "guard_0ms:context_2:queued_before_first_4:admitted_before_first_2": 3672,
+    "guard_5ms:context_2:queued_before_first_4:admitted_before_first_1": 3672,
+    "guard_5ms:context_1:queued_before_first_4:admitted_before_first_2": 3264,
+    "guard_0ms:context_2:queued_before_first_3:admitted_before_first_2": 4092,
+    "guard_5ms:context_2:queued_before_first_3:admitted_before_first_1": 4092,
+    "guard_0ms:context_1:queued_before_first_3:admitted_before_first_2": 3264,
+    "guard_5ms:context_1:queued_before_first_3:admitted_before_first_2": 3264,
+    "guard_0ms:context_1:queued_before_first_2:admitted_before_first_1": 98312,
+    "guard_5ms:context_1:queued_before_first_2:admitted_before_first_1": 100983,
+    "guard_0ms:context_1:queued_before_first_2:admitted_before_first_2": 5935,
+    "guard_0ms:context_2:queued_before_first_2:admitted_before_first_2": 3423,
+    "guard_5ms:context_2:queued_before_first_1:admitted_before_first_1": 3423,
+    "guard_5ms:context_1:queued_before_first_2:admitted_before_first_2": 3264
+  },
+  "epoch_minus_monotonic_ns": [
+    1796075015896483758,
+    1796075015896483758
+  ],
+  "interpretation": "Queued/admitted before first generated token is an upper bound on ready prefills. KV capacity, preemption, queue policy and cross-thread clock ordering are not controlled."
+}

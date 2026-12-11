@@ -1,0 +1,58 @@
+[
+  {
+    "request": "c1-s1-t0",
+    "arm": "stock",
+    "phase": "decode",
+    "calls": 1660,
+    "us": 7486.753
+  },
+  {
+    "request": "c1-s1-t0",
+    "arm": "stock",
+    "phase": "prefill",
+    "calls": 110,
+    "us": 183107.391
+  },
+  {
+    "request": "c1-s1-t0",
+    "arm": "wide",
+    "phase": "decode",
+    "calls": 1660,
+    "us": 7576.62
+  },
+  {
+    "request": "c1-s1-t0",
+    "arm": "wide",
+    "phase": "prefill",
+    "calls": 110,
+    "us": 151236.019
+  },
+  {
+    "request": "c1-s2-t0",
+    "arm": "stock",
+    "phase": "decode",
+    "calls": 4880,
+    "us": 22112.555
+  },
+  {
+    "request": "c1-s2-t0",
+    "arm": "stock",
+    "phase": "prefill",
+    "calls": 320,
+    "us": 568056.62
+  },
+  {
+    "request": "c1-s2-t0",
+    "arm": "wide",
+    "phase": "decode",
+    "calls": 4880,
+    "us": 22318.221
+  },
+  {
+    "request": "c1-s2-t0",
+    "arm": "wide",
+    "phase": "prefill",
+    "calls": 320,
+    "us": 466613.12
+  }
+]

@@ -31,3 +31,10 @@ env PYTHONPATH=/workspace/independent/warmup/patched \
 脚本核对当前 Python 搜索路径所选 vLLM 包下 GDN 模块的 SHA-256，并保存源码绝对路径、FlashInfer 版本和实际使用的输入 token IDs 哈希。启动后等待 `/health`，随后发送重建的第一条 TraceLab 请求（13,365 输入 token、1 个生成 token），保存及检查流式 token ID、结束原因和使用量。每组的 `measure.json` 记录从进程启动至权重加载日志、服务就绪和首个生成 token 的时间。它也记录就绪到首个 token 的延迟、首请求 TTFT 及请求前后出现的 GDN 编译对象。编译日志保存在 `server.log`。时间单位为秒，以进程的单调时钟计时。各组应核对首 token 一致、可达普通 kernel 完成预热、首请求没有补编译。只有同机 A/B 实测后才能给出服务启动时间和用户到达后等待时间的收益。
 
 8,192-token 阈值对照在同一条 trace 上使用 `--trace-prompt agent.jsonl --prompt-tokens 8192 -- bash start_server.sh --max-num-batched-tokens 8192`，从低并行度的单序列运行可达的 CP 路径，并检查首请求后对象列表。稳定生成吞吐单独记录。
+
+
+## RTX 5090 整服务结果
+
+其他 FlashInfer 缓存、模型文件和启动参数一致，每次仅重建 GDN 编译缓存。A/B/B/A 四次的“进程启动到第一粒 token”依次为 211.73、144.03、144.02、211.77 秒，节省 67.72 秒（31.98%）。健康就绪时已有的 GDN 编译对象由 12 变为 3，真实 13,365-token 首请求没有补编译。就绪后的 HTTP TTFT 为 0.463 / 0.472 秒。四次首 token ID 为 198、561、198、198。
+
+预算 8,192 的单对正控制保留 CP 路径。原版与候选分别为 220.16 / 208.93 秒，12 / 10 个对象，首请求同样未增加新 GDN 对象。启动测量覆盖本地已存在的权重，下载时间另计。[六次完整结果](cold-summary.json)

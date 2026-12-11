@@ -1,0 +1,113 @@
+{
+  "after_first_request_objects": [
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleFixupHmmaSm120_3ac380972d26212a3827f58f.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleFixupHmmaSm120_462d33dd3c5802b06a4f36d6.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleMNPrecomputeSm120_2424c5c9073ee23565f79fd8.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRulePrefillSm120_77d96341e8737fdc9c58fa79.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRulePrefillSm120_edcea1c5321ab964d6984336.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRulePrefillSm120_fae89c92cce28dae35e8c1a4.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleTPrecomputeSm120_e86051be12f97978a197785a.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_431fa3e8d88d1f36a6ae0647.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_478ee938377558a9f810f4a1.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_966ec7c61dcc4776627a37ab.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_b103316577c926c78decfa88.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_b5331ce3849bd5d29fae120e.o"
+  ],
+  "before_launch_objects": [],
+  "cache_root": "/workspace/independent/warmup/stock-A2/.cache/flashinfer",
+  "command": [
+    "bash",
+    "start_server.sh",
+    "--max-num-batched-tokens",
+    "4096"
+  ],
+  "compilations": [
+    {
+      "after_start_s": 62.04333796503488,
+      "kernel": "CPDeltaRuleTPrecomputeSm120_e86051be12f97978a197785a"
+    },
+    {
+      "after_start_s": 63.4037781910738,
+      "kernel": "CPDeltaRuleMNPrecomputeSm120_2424c5c9073ee23565f79fd8"
+    },
+    {
+      "after_start_s": 67.24797094101086,
+      "kernel": "CPDeltaRuleFixupHmmaSm120_3ac380972d26212a3827f58f"
+    },
+    {
+      "after_start_s": 70.48360015498474,
+      "kernel": "CPDeltaRulePrefillSm120_edcea1c5321ab964d6984336"
+    },
+    {
+      "after_start_s": 80.91804122098256,
+      "kernel": "CPDeltaRuleFixupHmmaSm120_462d33dd3c5802b06a4f36d6"
+    },
+    {
+      "after_start_s": 83.40931657503825,
+      "kernel": "CPDeltaRulePrefillSm120_77d96341e8737fdc9c58fa79"
+    },
+    {
+      "after_start_s": 91.94867170101497,
+      "kernel": "CPDeltaRulePrefillSm120_fae89c92cce28dae35e8c1a4"
+    },
+    {
+      "after_start_s": 101.36036136897746,
+      "kernel": "_FullyFusedDeltaRuleSm120_966ec7c61dcc4776627a37ab"
+    },
+    {
+      "after_start_s": 114.72444687597454,
+      "kernel": "_FullyFusedDeltaRuleSm120_478ee938377558a9f810f4a1"
+    },
+    {
+      "after_start_s": 132.07316872500814,
+      "kernel": "_FullyFusedDeltaRuleSm120_431fa3e8d88d1f36a6ae0647"
+    },
+    {
+      "after_start_s": 151.27801480097696,
+      "kernel": "_FullyFusedDeltaRuleSm120_b103316577c926c78decfa88"
+    },
+    {
+      "after_start_s": 168.55135874496773,
+      "kernel": "_FullyFusedDeltaRuleSm120_b5331ce3849bd5d29fae120e"
+    }
+  ],
+  "completed": true,
+  "copied_files": 228,
+  "cuda_initialized_in_probe": false,
+  "excluded_modules": [
+    "/workspace/independent/warmup/flashinfer-seed/0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl"
+  ],
+  "first_token_after_ready_s": 0.4640154259977862,
+  "first_token_after_start_s": 211.76679459796287,
+  "first_token_id": 198,
+  "flashinfer_version": "0.7.6.post1",
+  "gdn_sha256": "3cbb3dd20bf6b3cb2abfd462e7c734600eec64bd34f955563477fa19867e8366",
+  "gdn_source": "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
+  "jit_dir": "/workspace/independent/warmup/stock-A2/.cache/flashinfer/0.7.6.post1/120f/cached_ops",
+  "prompt_sha256": "24db92a0213f97cab5fc1c9aa492f9943b875eddac80edfb05a1ceffc8e9c172",
+  "prompt_source": "/workspace/independent/agent.jsonl",
+  "prompt_tokens": 13365,
+  "ready_after_start_s": 211.30277917196508,
+  "ready_objects": [
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleFixupHmmaSm120_3ac380972d26212a3827f58f.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleFixupHmmaSm120_462d33dd3c5802b06a4f36d6.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleMNPrecomputeSm120_2424c5c9073ee23565f79fd8.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRulePrefillSm120_77d96341e8737fdc9c58fa79.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRulePrefillSm120_edcea1c5321ab964d6984336.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRulePrefillSm120_fae89c92cce28dae35e8c1a4.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/CPDeltaRuleTPrecomputeSm120_e86051be12f97978a197785a.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_431fa3e8d88d1f36a6ae0647.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_478ee938377558a9f810f4a1.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_966ec7c61dcc4776627a37ab.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_b103316577c926c78decfa88.o",
+    "0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl/_FullyFusedDeltaRuleSm120_b5331ce3849bd5d29fae120e.o"
+  ],
+  "request_ttft_s": 0.4616896159714088,
+  "seed": "/workspace/independent/warmup/flashinfer-seed",
+  "trace_first_row_tokens": 13365,
+  "trace_session_id": "claude:205f6c8c-09c4-4b34-394f-94365506967d",
+  "trace_sha256": "35351310282fe98d51049cfccbcfd7407f16241265037b33a4068a29308628e1",
+  "trace_turn": 0,
+  "vllm_package": "/usr/local/lib/python3.14/dist-packages/vllm/__init__.py",
+  "weights_loaded_after_start_s": 60.75475984404329
+}

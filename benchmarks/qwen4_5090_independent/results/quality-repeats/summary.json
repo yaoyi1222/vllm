@@ -1,0 +1,49 @@
+{
+  "trials_per_task_per_arm": 6,
+  "criteria_pass_counts": {
+    "stock-long-repeat": {
+      "pagination": {
+        "final_stop": 6,
+        "json_object": 6,
+        "correct_file": 6,
+        "correct_old_line": 6,
+        "correct_repair": 6,
+        "boundary_examples": 0,
+        "both_sources_present": 6,
+        "valid_tool_arguments": 6
+      },
+      "timetable": {
+        "final_stop": 6,
+        "json_object": 6,
+        "correct_file": 6,
+        "correct_old_line": 6,
+        "correct_repair": 6,
+        "boundary_examples": 0,
+        "both_sources_present": 6,
+        "valid_tool_arguments": 6
+      }
+    },
+    "attention-v2-quality": {
+      "pagination": {
+        "final_stop": 6,
+        "json_object": 6,
+        "correct_file": 6,
+        "correct_old_line": 6,
+        "correct_repair": 6,
+        "boundary_examples": 0,
+        "both_sources_present": 6,
+        "valid_tool_arguments": 6
+      },
+      "timetable": {
+        "final_stop": 5,
+        "json_object": 5,
+        "correct_file": 5,
+        "correct_old_line": 5,
+        "correct_repair": 5,
+        "boundary_examples": 0,
+        "both_sources_present": 6,
+        "valid_tool_arguments": 6
+      }
+    }
+  }
+}

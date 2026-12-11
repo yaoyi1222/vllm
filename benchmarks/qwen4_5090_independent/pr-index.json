@@ -1,0 +1,51 @@
+{
+  "base": "a7969e711d0c399ab6e652d833873969d54ad5e4",
+  "proposals": {
+    "attention": {
+      "area": "NVFP4 QSA value product",
+      "commit": "f869c66b8129f95fa9457b20b6ffb6934f304a50",
+      "patch": "attention/pr.patch",
+      "fork_draft": "https://github.com/yaoyi1222/vllm/pull/4",
+      "patch_sha256": "755fa79c5c29cc636b7fb17d0da964cc46ac6b14a93371244013ba9e6d157bb1",
+      "files_verified": [
+        "tests/models/qwen4_exp/test_qsa_reference.py",
+        "vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py"
+      ]
+    },
+    "gdn": {
+      "area": "mixed ordinary GDN prefill convolution",
+      "commit": "053b2c36b79d370cd9d8c5dbc73ee4773a67cdee",
+      "patch": "hyper/gdn-mixed-conv.patch",
+      "fork_draft": "https://github.com/yaoyi1222/vllm/pull/5",
+      "patch_sha256": "84d5e1593784dc234ff06e49ae9fdc0e4e43d2b390dba78cfb029cfd8aaa50a4",
+      "files_verified": [
+        "tests/kernels/mamba/test_gdn_fused_mtp.py",
+        "vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
+        "vllm/model_executor/layers/mamba/ops/causal_conv1d.py"
+      ]
+    },
+    "tokenizer": {
+      "area": "request-level added-token lookup reuse",
+      "commit": "556a5b1877fdca7c18c5d1e4deca02f23736d882",
+      "patch": "request-path/slow-tokenizer.patch",
+      "fork_draft": "https://github.com/yaoyi1222/vllm/pull/6",
+      "patch_sha256": "8e00e892976bd2f6109955e7e6b5dbafc9bfbc87a6b201490749ab29fdc68b8d",
+      "files_verified": [
+        "tests/tokenizers_/test_detokenize.py",
+        "vllm/tokenizers/detokenizer_utils.py",
+        "vllm/v1/engine/detokenizer.py"
+      ]
+    },
+    "startup": {
+      "area": "low-budget FlashInfer GDN warmup",
+      "commit": "8399289281f7bcccde39972e45eb4b70493c16ba",
+      "patch": "warmup/warmup.patch",
+      "fork_draft": "https://github.com/yaoyi1222/vllm/pull/7",
+      "patch_sha256": "e9eb2645018ab51a6201a325f5e2f52d227ba7c3aa574a6a140f1d737617b24e",
+      "files_verified": [
+        "tests/kernels/mamba/test_gdn_prefill_flashinfer.py",
+        "vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py"
+      ]
+    }
+  }
+}
