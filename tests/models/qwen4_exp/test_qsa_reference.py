@@ -713,6 +713,7 @@ def test_qsa_nvfp4_triton_correctness(num_rows):
     table = torch.randperm(num_pages, device="cuda", generator=gen).int().view(2, 32)
     token_to_req = torch.arange(num_rows, device="cuda", dtype=torch.int32) % 2
     positions = torch.randint(300, 512, (num_rows,), device="cuda", generator=gen)
+    positions[1:2] = 0  # A single value contributes to this row's output.
     # Distinct visible blocks, valid entries first; row 0 is half padding.
     scores = torch.rand(num_rows, 128, device="cuda", generator=gen)
     visible = torch.arange(128, device="cuda") < ((positions + 1) // 4)[:, None]
@@ -721,6 +722,7 @@ def test_qsa_nvfp4_triton_correctness(num_rows):
     q, gate = torch.randn(
         2, num_rows, 16, 256, device="cuda", dtype=torch.bfloat16, generator=gen
     )
+    gate[1:2].zero_()
     out = torch.empty_like(q)
     qsa_nvfp4_triton(q, k, v, blocks, table, token_to_req, positions, 4, out, gate)
     logical = _expand_qsa_indices_reference(
@@ -737,6 +739,8 @@ def test_qsa_nvfp4_triton_correctness(num_rows):
     )
     expected = (expected.float() * torch.sigmoid(gate.float())).to(expected.dtype)
     torch.testing.assert_close(out, expected, atol=2e-2, rtol=2e-2)
+    # A zero gate multiplies the single dequantized value by exactly 0.5.
+    torch.testing.assert_close(out[1:2], expected[1:2], atol=0, rtol=0)
 
 
 def _make_nvfp4_mtp(tmp_path, share_topk):
