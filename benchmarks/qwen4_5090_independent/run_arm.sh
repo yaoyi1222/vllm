@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Run on the instance from the experiment directory. Give each new arm a unique label.
+set -euo pipefail
+cd /workspace/independent
+label=${1:?arm label}
+variant=${2:?variant}
+[[ "$label" =~ ^[a-z0-9-]+$ ]]
+exec 8>/tmp/qwen-independent-arm.lock
+flock -n 8
+root=$PWD
+case "$variant" in
+  attention) patches=(attention/attention.patch) ;;
+  gdn) patches=(hyper/gdn-mixed-conv.patch) ;;
+  tokenizer) patches=(request-path/slow-tokenizer.patch) ;;
+  combined) patches=(attention/attention.patch hyper/gdn-mixed-conv.patch request-path/slow-tokenizer.patch) ;;
+  stock) patches=() ;;
+  *) exit 2 ;;
+esac
+installed=$(python3 -c 'from importlib.util import find_spec; from pathlib import Path; print(Path(find_spec("vllm").origin).parent.parent)')
+server=""
+applied=()
+cleanup() {
+  if [[ -n "$server" ]]; then
+    kill -TERM -- "-$server" 2>/dev/null || true
+    wait "$server" 2>/dev/null || true
+    flock -w 120 /tmp/qwen-independent-gpu.lock true || return 1
+  fi
+  for ((j=${#applied[@]}-1; j>=0; j--)); do
+    (cd "$installed" && git apply -R --include='vllm/*' "$root/${applied[j]}")
+  done
+}
+trap cleanup EXIT
+[[ ! -e "results/$label-c4.json" && ! -e "results/$label-phases.json" ]]
+if curl -fsS --max-time 2 http://127.0.0.1:8000/health >/dev/null 2>&1; then exit 3; fi
+for patch in "${patches[@]}"; do
+  (cd "$installed" && git apply --check --include='vllm/*' "$root/$patch" && git apply --include='vllm/*' "$root/$patch")
+  applied+=("$patch")
+done
+{
+  sha256sum start_server.sh bench.py bench_phases.py agent.jsonl
+  for patch in "${patches[@]}"; do sha256sum "$patch"; done
+  (cd "$installed" && sha256sum vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py vllm/model_executor/layers/mamba/ops/causal_conv1d.py vllm/v1/engine/detokenizer.py vllm/tokenizers/detokenizer_utils.py)
+} >"results/$label-sha256.txt"
+setsid bash start_server.sh > "results/$label-server.log" 2>&1 &
+server=$!
+for ((i=0; i<350; i++)); do
+  if curl -fsS --max-time 2 http://127.0.0.1:8000/health >/dev/null 2>&1; then break; fi
+  kill -0 "$server" || { tail -20 "results/$label-server.log" >&2; exit 1; }
+  sleep 3
+done
+curl -fsS --max-time 3 http://127.0.0.1:8000/health >/dev/null
+bash measure.sh "$label"

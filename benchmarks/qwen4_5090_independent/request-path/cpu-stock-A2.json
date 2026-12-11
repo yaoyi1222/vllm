@@ -1,0 +1,96 @@
+{
+  "variant": "stock-A2",
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "python": "3.14.11",
+  "pid": 1557,
+  "decoder_source": "/workspace/independent/request-path/stock/vllm/v1/engine/detokenizer.py",
+  "tokenizer": "CachedQwen4Tokenizer",
+  "num_added_tokens": 33,
+  "num_special_tokens": 23,
+  "model_manifest_sha256": {
+    "tiktoken.model": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315",
+    "tokenization_qwen4.py": "ce4252e2cbc736892abbb28b20270c3aa72246c42699367d926de1128e6eaa18",
+    "tokenizer_config.json": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15"
+  },
+  "recorded_results_sha256": "5dd23ae8f94b62b415554129699863b5ee4b859c9c1ecc506830b9ae8e472f9c",
+  "trace_sha256": "35351310282fe98d51049cfccbcfd7407f16241265037b33a4068a29308628e1",
+  "requests": 18,
+  "output_tokens": 4606,
+  "streaming_chunk_sha256": "d60e5cf2d2fe90ed842b5bb2efbd48295c84659a2c1b12c9397d00e18e42484e",
+  "timings": [
+    {
+      "thread_cpu_ms": 58.111619,
+      "elapsed_ms": 58.144339
+    },
+    {
+      "thread_cpu_ms": 58.18373,
+      "elapsed_ms": 58.21745
+    },
+    {
+      "thread_cpu_ms": 58.09163,
+      "elapsed_ms": 58.18276
+    },
+    {
+      "thread_cpu_ms": 58.135519,
+      "elapsed_ms": 58.169001
+    },
+    {
+      "thread_cpu_ms": 58.68739,
+      "elapsed_ms": 58.764576
+    },
+    {
+      "thread_cpu_ms": 57.632129,
+      "elapsed_ms": 57.712427
+    },
+    {
+      "thread_cpu_ms": 57.90008,
+      "elapsed_ms": 57.933302
+    },
+    {
+      "thread_cpu_ms": 57.863191,
+      "elapsed_ms": 57.896603
+    },
+    {
+      "thread_cpu_ms": 58.09988,
+      "elapsed_ms": 58.133877
+    },
+    {
+      "thread_cpu_ms": 57.969751,
+      "elapsed_ms": 58.003384
+    },
+    {
+      "thread_cpu_ms": 57.81621,
+      "elapsed_ms": 57.849628
+    },
+    {
+      "thread_cpu_ms": 57.91362,
+      "elapsed_ms": 57.946603
+    },
+    {
+      "thread_cpu_ms": 57.90905,
+      "elapsed_ms": 57.960342
+    }
+  ],
+  "profile": [
+    {
+      "function": "detokenize_incrementally",
+      "file": "detokenizer_utils.py",
+      "calls": 4606,
+      "cumulative_ms": 129.630751
+    },
+    {
+      "function": "decode_next",
+      "file": "detokenizer.py",
+      "calls": 4606,
+      "cumulative_ms": 134.443962
+    },
+    {
+      "function": "get_added_vocab",
+      "file": "tokenization_python.py",
+      "calls": 13818,
+      "cumulative_ms": 2.076636
+    }
+  ],
+  "median_thread_cpu_ms": 57.969751,
+  "median_wall_ms": 58.003384
+}

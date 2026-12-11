@@ -1,0 +1,419 @@
+{
+  "source": "https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2",
+  "license": "CC BY 4.0",
+  "attribution": "University of Washington SyFI Lab, TraceLab contributors",
+  "corpus_sha256": "11ce51ec0a25e3d1d95b025bca2f7d1647e47571eb7cc968acd5fc64d4b4fb65",
+  "model_tokenizer_sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "workload_sha256": "35351310282fe98d51049cfccbcfd7407f16241265037b33a4068a29308628e1",
+  "raw_sessions": 8058,
+  "providers": {
+    "claude": {
+      "rows_with_input_counts": 305445,
+      "median_input": 149779
+    },
+    "codex": {
+      "rows_with_input_counts": 360008,
+      "median_input": 123895.0
+    }
+  },
+  "selection": "One minimum SHA-256 ranked cold-to-warm consecutive three-round window per provider and peak-length stratum. Both warm prefixes fit the immediately preceding input. At least one tool result. No output limit. Unfilled strata omitted.",
+  "selection_ranges": [
+    [
+      4096,
+      32768
+    ],
+    [
+      32768,
+      98304
+    ],
+    [
+      98304,
+      196608
+    ]
+  ],
+  "eligible_windows": {
+    "claude/32768": 983,
+    "claude/98304": 1448,
+    "claude/196608": 896,
+    "codex/32768": 60,
+    "codex/98304": 78,
+    "codex/196608": 111
+  },
+  "reconstruction": "Synthetic tokenized code/test outputs. Timing, token counts and target prefix lengths derive from the published records. The response content, cache block identities and agent task success are unobserved.",
+  "rows": [
+    {
+      "session_id": "claude:205f6c8c-09c4-4b34-394f-94365506967d",
+      "turn": 0,
+      "input_tokens": 13365,
+      "output_tokens": 1,
+      "expected_cached_tokens": 0,
+      "think_time_ms": 0,
+      "provider": "claude",
+      "band_max": 32768,
+      "append_tokens": 13365,
+      "first_input_event_type": "user_message",
+      "tool_results": 0,
+      "tools": [
+        {
+          "name": "Bash",
+          "wall_ms": 1014
+        },
+        {
+          "name": "Bash",
+          "wall_ms": 234
+        }
+      ]
+    },
+    {
+      "session_id": "claude:205f6c8c-09c4-4b34-394f-94365506967d",
+      "turn": 1,
+      "input_tokens": 15727,
+      "output_tokens": 1,
+      "expected_cached_tokens": 13362,
+      "think_time_ms": 271.0,
+      "provider": "claude",
+      "band_max": 32768,
+      "append_tokens": 2365,
+      "first_input_event_type": "tool_result",
+      "tool_results": 2,
+      "tools": [
+        {
+          "name": "Read",
+          "wall_ms": 1272
+        },
+        {
+          "name": "Read",
+          "wall_ms": 957
+        },
+        {
+          "name": "Read",
+          "wall_ms": 482
+        },
+        {
+          "name": "Read",
+          "wall_ms": 69
+        }
+      ]
+    },
+    {
+      "session_id": "claude:205f6c8c-09c4-4b34-394f-94365506967d",
+      "turn": 2,
+      "input_tokens": 30353,
+      "output_tokens": 1,
+      "expected_cached_tokens": 14489,
+      "think_time_ms": 69.0,
+      "provider": "claude",
+      "band_max": 32768,
+      "append_tokens": 15864,
+      "first_input_event_type": "tool_result",
+      "tool_results": 4,
+      "tools": [
+        {
+          "name": "Read",
+          "wall_ms": 1259
+        },
+        {
+          "name": "Read",
+          "wall_ms": 818
+        },
+        {
+          "name": "Read",
+          "wall_ms": 390
+        },
+        {
+          "name": "Read",
+          "wall_ms": 31
+        }
+      ]
+    },
+    {
+      "session_id": "claude:21140437-b2ea-1777-a662-8cfe50e429f9",
+      "turn": 0,
+      "input_tokens": 34136,
+      "output_tokens": 167,
+      "expected_cached_tokens": 0,
+      "think_time_ms": 0,
+      "provider": "claude",
+      "band_max": 98304,
+      "append_tokens": 34136,
+      "first_input_event_type": "user_message",
+      "tool_results": 0,
+      "tools": [
+        {
+          "name": "Bash",
+          "wall_ms": 55296
+        }
+      ]
+    },
+    {
+      "session_id": "claude:21140437-b2ea-1777-a662-8cfe50e429f9",
+      "turn": 1,
+      "input_tokens": 34808,
+      "output_tokens": 276,
+      "expected_cached_tokens": 31163,
+      "think_time_ms": 55296.0,
+      "provider": "claude",
+      "band_max": 98304,
+      "append_tokens": 3645,
+      "first_input_event_type": "tool_result",
+      "tool_results": 1,
+      "tools": [
+        {
+          "name": "Read",
+          "wall_ms": 33
+        },
+        {
+          "name": "Read",
+          "wall_ms": 30
+        }
+      ]
+    },
+    {
+      "session_id": "claude:21140437-b2ea-1777-a662-8cfe50e429f9",
+      "turn": 2,
+      "input_tokens": 36133,
+      "output_tokens": 400,
+      "expected_cached_tokens": 34806,
+      "think_time_ms": 30.0,
+      "provider": "claude",
+      "band_max": 98304,
+      "append_tokens": 1327,
+      "first_input_event_type": "tool_result",
+      "tool_results": 2,
+      "tools": [
+        {
+          "name": "Bash",
+          "wall_ms": 128
+        }
+      ]
+    },
+    {
+      "session_id": "claude:9635b41e-6360-b079-1a75-3cea671fb55e",
+      "turn": 694,
+      "input_tokens": 103752,
+      "output_tokens": 489,
+      "expected_cached_tokens": 0,
+      "think_time_ms": 0,
+      "provider": "claude",
+      "band_max": 196608,
+      "append_tokens": 103752,
+      "first_input_event_type": "user_message",
+      "tool_results": 0,
+      "tools": [
+        {
+          "name": "Bash",
+          "wall_ms": 1455
+        }
+      ]
+    },
+    {
+      "session_id": "claude:9635b41e-6360-b079-1a75-3cea671fb55e",
+      "turn": 695,
+      "input_tokens": 107136,
+      "output_tokens": 768,
+      "expected_cached_tokens": 103750,
+      "think_time_ms": 1455.0,
+      "provider": "claude",
+      "band_max": 196608,
+      "append_tokens": 3386,
+      "first_input_event_type": "tool_result",
+      "tool_results": 1,
+      "tools": [
+        {
+          "name": "Bash",
+          "wall_ms": 1402
+        }
+      ]
+    },
+    {
+      "session_id": "claude:9635b41e-6360-b079-1a75-3cea671fb55e",
+      "turn": 696,
+      "input_tokens": 108716,
+      "output_tokens": 771,
+      "expected_cached_tokens": 107134,
+      "think_time_ms": 1402.0,
+      "provider": "claude",
+      "band_max": 196608,
+      "append_tokens": 1582,
+      "first_input_event_type": "tool_result",
+      "tool_results": 1,
+      "tools": [
+        {
+          "name": "Bash",
+          "wall_ms": 2027
+        }
+      ]
+    },
+    {
+      "session_id": "codex:b497a25b-223d-1995-06cc-a40d76de455f",
+      "turn": 18159,
+      "input_tokens": 23676,
+      "output_tokens": 204,
+      "expected_cached_tokens": 0,
+      "think_time_ms": 0,
+      "provider": "codex",
+      "band_max": 32768,
+      "append_tokens": 23676,
+      "first_input_event_type": "tool_result",
+      "tool_results": 1,
+      "tools": [
+        {
+          "name": "exec_command",
+          "wall_ms": 165
+        }
+      ]
+    },
+    {
+      "session_id": "codex:b497a25b-223d-1995-06cc-a40d76de455f",
+      "turn": 18160,
+      "input_tokens": 29531,
+      "output_tokens": 55,
+      "expected_cached_tokens": 23296,
+      "think_time_ms": 11620.0,
+      "provider": "codex",
+      "band_max": 32768,
+      "append_tokens": 6235,
+      "first_input_event_type": "tool_result",
+      "tool_results": 1,
+      "tools": [
+        {
+          "name": "get_goal",
+          "wall_ms": 120
+        }
+      ]
+    },
+    {
+      "session_id": "codex:b497a25b-223d-1995-06cc-a40d76de455f",
+      "turn": 18161,
+      "input_tokens": 29725,
+      "output_tokens": 502,
+      "expected_cached_tokens": 28416,
+      "think_time_ms": 19049.0,
+      "provider": "codex",
+      "band_max": 32768,
+      "append_tokens": 1309,
+      "first_input_event_type": "tool_result",
+      "tool_results": 1,
+      "tools": [
+        {
+          "name": "write_stdin",
+          "wall_ms": 106
+        }
+      ]
+    },
+    {
+      "session_id": "codex:f524c327-3b0d-503f-05b5-6a9b7a68994f",
+      "turn": 0,
+      "input_tokens": 23801,
+      "output_tokens": 194,
+      "expected_cached_tokens": 0,
+      "think_time_ms": 0,
+      "provider": "codex",
+      "band_max": 98304,
+      "append_tokens": 23801,
+      "first_input_event_type": "user_message",
+      "tool_results": 1,
+      "tools": [
+        {
+          "name": "exec_command",
+          "wall_ms": 690
+        }
+      ]
+    },
+    {
+      "session_id": "codex:f524c327-3b0d-503f-05b5-6a9b7a68994f",
+      "turn": 1,
+      "input_tokens": 28447,
+      "output_tokens": 278,
+      "expected_cached_tokens": 23798,
+      "think_time_ms": 5268.0,
+      "provider": "codex",
+      "band_max": 98304,
+      "append_tokens": 4649,
+      "first_input_event_type": "tool_result",
+      "tool_results": 1,
+      "tools": [
+        {
+          "name": "exec_command",
+          "wall_ms": 556
+        }
+      ]
+    },
+    {
+      "session_id": "codex:f524c327-3b0d-503f-05b5-6a9b7a68994f",
+      "turn": 2,
+      "input_tokens": 33110,
+      "output_tokens": 172,
+      "expected_cached_tokens": 28444,
+      "think_time_ms": 5751.0,
+      "provider": "codex",
+      "band_max": 98304,
+      "append_tokens": 4666,
+      "first_input_event_type": "tool_result",
+      "tool_results": 1,
+      "tools": [
+        {
+          "name": "exec_command",
+          "wall_ms": 556
+        }
+      ]
+    },
+    {
+      "session_id": "codex:26339c0a-c8da-e760-6a8c-b2bc83237ed6",
+      "turn": 554,
+      "input_tokens": 140170,
+      "output_tokens": 59,
+      "expected_cached_tokens": 0,
+      "think_time_ms": 0,
+      "provider": "codex",
+      "band_max": 196608,
+      "append_tokens": 140170,
+      "first_input_event_type": "tool_result",
+      "tool_results": 1,
+      "tools": [
+        {
+          "name": "apply_patch",
+          "wall_ms": 0
+        }
+      ]
+    },
+    {
+      "session_id": "codex:26339c0a-c8da-e760-6a8c-b2bc83237ed6",
+      "turn": 555,
+      "input_tokens": 140254,
+      "output_tokens": 91,
+      "expected_cached_tokens": 139136,
+      "think_time_ms": 16836.0,
+      "provider": "codex",
+      "band_max": 196608,
+      "append_tokens": 1118,
+      "first_input_event_type": "tool_result",
+      "tool_results": 1,
+      "tools": [
+        {
+          "name": "shell_command",
+          "wall_ms": 0
+        }
+      ]
+    },
+    {
+      "session_id": "codex:26339c0a-c8da-e760-6a8c-b2bc83237ed6",
+      "turn": 556,
+      "input_tokens": 140428,
+      "output_tokens": 177,
+      "expected_cached_tokens": 140160,
+      "think_time_ms": 102468.0,
+      "provider": "codex",
+      "band_max": 196608,
+      "append_tokens": 268,
+      "first_input_event_type": "tool_result",
+      "tool_results": 1,
+      "tools": [
+        {
+          "name": "shell_command",
+          "wall_ms": 0
+        }
+      ]
+    }
+  ]
+}

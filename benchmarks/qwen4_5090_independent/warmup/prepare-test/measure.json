@@ -1,0 +1,11 @@
+{
+  "seed": "/workspace/independent/warmup/flashinfer-seed",
+  "copied_files": 228,
+  "excluded_modules": [
+    "/workspace/independent/warmup/flashinfer-seed/0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl"
+  ],
+  "cache_root": "/workspace/independent/warmup/prepare-test/.cache/flashinfer",
+  "jit_dir": "/workspace/independent/warmup/prepare-test/.cache/flashinfer/0.7.6.post1/120f/cached_ops",
+  "cuda_initialized_in_probe": false,
+  "before_launch_objects": []
+}

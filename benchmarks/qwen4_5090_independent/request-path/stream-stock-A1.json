@@ -1,0 +1,92 @@
+{
+  "variant": "stock-A1",
+  "requests": 18,
+  "modes": {
+    "text": {
+      "timings": [
+        {
+          "thread_cpu_ms": 117.78648,
+          "wall_ms": 117.830434
+        },
+        {
+          "thread_cpu_ms": 119.258012,
+          "wall_ms": 119.312151
+        },
+        {
+          "thread_cpu_ms": 117.28514,
+          "wall_ms": 117.329993
+        },
+        {
+          "thread_cpu_ms": 117.789591,
+          "wall_ms": 117.835577
+        },
+        {
+          "thread_cpu_ms": 118.580963,
+          "wall_ms": 118.638736
+        },
+        {
+          "thread_cpu_ms": 118.401549,
+          "wall_ms": 118.44599
+        },
+        {
+          "thread_cpu_ms": 119.34122,
+          "wall_ms": 119.385772
+        },
+        {
+          "thread_cpu_ms": 119.267351,
+          "wall_ms": 119.312801
+        },
+        {
+          "thread_cpu_ms": 118.388811,
+          "wall_ms": 118.52654
+        }
+      ],
+      "sse_sha256": "4598de7a1726d68c25ddd0c8ee0546eb1d0ae5be85d38db380a81be3957e07be",
+      "median_thread_cpu_ms": 118.401549,
+      "median_wall_ms": 118.52654
+    },
+    "return_token_ids": {
+      "timings": [
+        {
+          "thread_cpu_ms": 238.259615,
+          "wall_ms": 238.345144
+        },
+        {
+          "thread_cpu_ms": 239.490606,
+          "wall_ms": 239.560747
+        },
+        {
+          "thread_cpu_ms": 238.871223,
+          "wall_ms": 238.95036
+        },
+        {
+          "thread_cpu_ms": 237.275154,
+          "wall_ms": 237.34069
+        },
+        {
+          "thread_cpu_ms": 238.310084,
+          "wall_ms": 238.442436
+        },
+        {
+          "thread_cpu_ms": 240.398895,
+          "wall_ms": 240.486869
+        },
+        {
+          "thread_cpu_ms": 237.309532,
+          "wall_ms": 237.37717
+        },
+        {
+          "thread_cpu_ms": 237.751105,
+          "wall_ms": 237.834832
+        },
+        {
+          "thread_cpu_ms": 237.018097,
+          "wall_ms": 237.109173
+        }
+      ],
+      "sse_sha256": "d887e215ef2754ee6d363b54edea5ead653045adc197b3c4ac1c91e47c19a7e9",
+      "median_thread_cpu_ms": 238.259615,
+      "median_wall_ms": 238.345144
+    }
+  }
+}

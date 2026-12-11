@@ -1,0 +1,22 @@
+{
+  "seed": "/workspace/independent/warmup/flashinfer-seed",
+  "copied_files": 228,
+  "excluded_modules": [
+    "/workspace/independent/warmup/flashinfer-seed/0.7.6.post1/120f/cached_ops/gdn_delta_rule_dsl_sm120a_cute_dsl"
+  ],
+  "prompt_source": "/workspace/independent/agent.jsonl",
+  "trace_sha256": "35351310282fe98d51049cfccbcfd7407f16241265037b33a4068a29308628e1",
+  "trace_session_id": "claude:205f6c8c-09c4-4b34-394f-94365506967d",
+  "trace_turn": 0,
+  "trace_first_row_tokens": 13365,
+  "prompt_tokens": 13365,
+  "prompt_sha256": "24db92a0213f97cab5fc1c9aa492f9943b875eddac80edfb05a1ceffc8e9c172",
+  "cache_root": "/workspace/independent/warmup/verify-stock-source/.cache/flashinfer",
+  "jit_dir": "/workspace/independent/warmup/verify-stock-source/.cache/flashinfer/0.7.6.post1/120f/cached_ops",
+  "flashinfer_version": "0.7.6.post1",
+  "vllm_package": "/usr/local/lib/python3.14/dist-packages/vllm/__init__.py",
+  "gdn_source": "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
+  "gdn_sha256": "3cbb3dd20bf6b3cb2abfd462e7c734600eec64bd34f955563477fa19867e8366",
+  "cuda_initialized_in_probe": false,
+  "before_launch_objects": []
+}

@@ -1,0 +1,205 @@
+diff --git a/tests/tokenizers_/test_detokenize.py b/tests/tokenizers_/test_detokenize.py
+index 8dbe9c0..62e5573 100644
+--- a/tests/tokenizers_/test_detokenize.py
++++ b/tests/tokenizers_/test_detokenize.py
+@@ -3,6 +3,7 @@
+ 
+ from collections.abc import Generator
+ from typing import Any, cast
++from unittest.mock import MagicMock
+ 
+ import pytest
+ from transformers import AutoTokenizer, PythonBackend, TokenizersBackend
+@@ -94,6 +95,36 @@ def _run_incremental_decode(
+     return output_text, detokenizer.output_token_ids
+ 
+ 
++@pytest.mark.parametrize(
++    ("skip", "spaces", "expected"),
++    [
++        (False, False, "a<REG><SPECIAL>b"),
++        (False, True, "a <REG> <SPECIAL> b"),
++        (True, False, "a<REG>b"),
++        (True, True, "a <REG> b"),
++    ],
++)
++def test_slow_detokenizer_prepares_added_tokens_once(skip, spaces, expected):
++    tokenizer = MagicMock()
++    tokenizer.is_fast = False
++    tokenizer.__len__.return_value = 4
++    tokenizer.all_special_tokens = ["<SPECIAL>"]
++    tokenizer.get_added_vocab.return_value = {"<REG>": 1, "<SPECIAL>": 2}
++    pieces = ["a", "<REG>", "<SPECIAL>", "b"]
++    tokenizer.convert_ids_to_tokens.side_effect = lambda ids, skip_special_tokens: [
++        pieces[i] for i in ids if not skip_special_tokens or i != 2
++    ]
++    # Added tokens retain their literal text, even when ordinary tokens are
++    # transformed by the tokenizer's string converter.
++    tokenizer.convert_tokens_to_string.side_effect = lambda toks: "".join(toks).lower()
++    text, ids = _run_incremental_decode(
++        tokenizer, [0, 1, 2, 3], skip, 0, spaces, fast=False
++    )
++    assert text == expected
++    assert ids == [0, 1, 2, 3]
++    tokenizer.get_added_vocab.assert_called_once_with()
++
++
+ @pytest.fixture
+ def tokenizer(tokenizer_name):
+     return with_retry(
+diff --git a/vllm/tokenizers/detokenizer_utils.py b/vllm/tokenizers/detokenizer_utils.py
+index c155658..2073119 100644
+--- a/vllm/tokenizers/detokenizer_utils.py
++++ b/vllm/tokenizers/detokenizer_utils.py
+@@ -4,6 +4,8 @@
+ from __future__ import annotations
+ 
+ import json
++from collections.abc import Callable
++from functools import partial
+ 
+ from vllm.tokenizers import TokenizerLike
+ 
+@@ -15,9 +17,11 @@ def _replace_none_with_empty(tokens: list[str | None]):
+ 
+ 
+ def _convert_tokens_to_string_with_added_encoders(
+-    tokenizer: TokenizerLike,
+     output_tokens: list[str],
+-    skip_special_tokens: bool,
++    *,
++    convert_tokens_to_string: Callable[[list[str]], str],
++    added_tokens: frozenset[str],
++    special_tokens: frozenset[str],
+     spaces_between_special_tokens: bool,
+ ) -> str:
+     # Adapted from
+@@ -30,17 +34,10 @@ def _convert_tokens_to_string_with_added_encoders(
+ 
+     sub_texts: list[str] = []
+     current_sub_text: list[str] = []
+-    convert_tokens_to_string = tokenizer.convert_tokens_to_string
+-    added_vocab_set = set(tokenizer.get_added_vocab())
+-    all_special_tokens = (
+-        set(tokenizer.all_special_tokens) if skip_special_tokens else ()
+-    )
+-
+     for token in output_tokens:
+-        # Use precomputed set for skip-special check
+-        if token in all_special_tokens:
++        if token in special_tokens:
+             continue
+-        if token in added_vocab_set:
++        if token in added_tokens:
+             if current_sub_text:
+                 sub_texts.append(convert_tokens_to_string(current_sub_text))
+                 current_sub_text.clear()
+@@ -54,6 +51,26 @@ def _convert_tokens_to_string_with_added_encoders(
+     return "".join(sub_texts)
+ 
+ 
++def get_tokens_to_string(
++    tokenizer: TokenizerLike,
++    skip_special_tokens: bool,
++    spaces_between_special_tokens: bool,
++) -> Callable[[list[str]], str]:
++    """Prepare the conversion shared by all decode windows of a request."""
++    convert = tokenizer.convert_tokens_to_string
++    if tokenizer.is_fast or not (added_vocab := tokenizer.get_added_vocab()):
++        return convert
++    return partial(
++        _convert_tokens_to_string_with_added_encoders,
++        convert_tokens_to_string=convert,
++        added_tokens=frozenset(added_vocab),
++        special_tokens=frozenset(tokenizer.all_special_tokens)
++        if skip_special_tokens
++        else frozenset(),
++        spaces_between_special_tokens=spaces_between_special_tokens,
++    )
++
++
+ # 5 is an arbitrary value that should work for all
+ # tokenizers (bigger = more conservative).
+ INITIAL_INCREMENTAL_DETOKENIZATION_OFFSET = 5
+@@ -223,6 +240,8 @@ def detokenize_incrementally(
+     read_offset: int,
+     skip_special_tokens: bool = False,
+     spaces_between_special_tokens: bool = True,
++    *,
++    tokens_to_string: Callable[[list[str]], str] | None = None,
+ ) -> tuple[list[str], str, int, int]:
+     """Detokenizes the input ids incrementally and returns the new tokens
+     and the new text.
+@@ -247,6 +266,8 @@ def detokenize_incrementally(
+         skip_special_tokens: Whether to skip special tokens.
+         spaces_between_special_tokens: Whether to add spaces between special
+             tokens.
++        tokens_to_string: A converter prepared for this tokenizer and these
++            options, which can be reused across incremental decode steps.
+ 
+     """
+     new_token_id = all_input_ids[-1]
+@@ -287,26 +308,14 @@ def detokenize_incrementally(
+     # The prefix text is necessary only to defeat cleanup algorithms in
+     # the decode which decide to add a space or not depending on the
+     # surrounding ids.
+-    if tokenizer.is_fast or not tokenizer.get_added_vocab():
+-        prefix_text = tokenizer.convert_tokens_to_string(
+-            output_tokens[prefix_offset - window_start : read_offset - window_start]
+-        )
+-        new_text = tokenizer.convert_tokens_to_string(
+-            output_tokens[prefix_offset - window_start :]
+-        )
+-    else:
+-        prefix_text = _convert_tokens_to_string_with_added_encoders(
+-            tokenizer,
+-            output_tokens[prefix_offset - window_start : read_offset - window_start],
+-            skip_special_tokens=skip_special_tokens,
+-            spaces_between_special_tokens=spaces_between_special_tokens,
+-        )
+-        new_text = _convert_tokens_to_string_with_added_encoders(
+-            tokenizer,
+-            output_tokens[prefix_offset - window_start :],
+-            skip_special_tokens=skip_special_tokens,
+-            spaces_between_special_tokens=spaces_between_special_tokens,
++    if tokens_to_string is None:
++        tokens_to_string = get_tokens_to_string(
++            tokenizer, skip_special_tokens, spaces_between_special_tokens
+         )
++    prefix_text = tokens_to_string(
++        output_tokens[prefix_offset - window_start : read_offset - window_start]
++    )
++    new_text = tokens_to_string(output_tokens[prefix_offset - window_start :])
+ 
+     if len(new_text) <= len(prefix_text) or new_text.endswith("�"):
+         # utf-8 char at the end means it's a potential unfinished byte sequence
+diff --git a/vllm/v1/engine/detokenizer.py b/vllm/v1/engine/detokenizer.py
+index 02ca63a..fed3df3 100644
+--- a/vllm/v1/engine/detokenizer.py
++++ b/vllm/v1/engine/detokenizer.py
+@@ -14,6 +14,7 @@ from vllm.tokenizers.detokenizer_utils import (
+     INITIAL_INCREMENTAL_DETOKENIZATION_OFFSET,
+     convert_prompt_ids_to_tokens,
+     detokenize_incrementally,
++    get_tokens_to_string,
+ )
+ from vllm.utils import length_from_prompt_token_ids_or_embeds
+ from vllm.utils.gc_utils import gc_untrack, untracked_list
+@@ -340,6 +341,9 @@ class SlowIncrementalDetokenizer(BaseIncrementalDetokenizer):
+ 
+         self.skip_special_tokens = params.skip_special_tokens
+         self.spaces_between_special_tokens = params.spaces_between_special_tokens
++        self._tokens_to_string = get_tokens_to_string(
++            tokenizer, self.skip_special_tokens, self.spaces_between_special_tokens
++        )
+ 
+     @property
+     def output_token_ids(self) -> list[int]:
+@@ -359,6 +363,7 @@ class SlowIncrementalDetokenizer(BaseIncrementalDetokenizer):
+             read_offset=self.read_offset,
+             skip_special_tokens=self.skip_special_tokens,
+             spaces_between_special_tokens=self.spaces_between_special_tokens,
++            tokens_to_string=self._tokens_to_string,
+         )
+ 
+         self.tokens.extend(new_tokens)

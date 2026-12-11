@@ -1,0 +1,193 @@
+diff --git a/tests/kernels/mamba/test_gdn_prefill_flashinfer.py b/tests/kernels/mamba/test_gdn_prefill_flashinfer.py
+index a53ab91..f640601 100644
+--- a/tests/kernels/mamba/test_gdn_prefill_flashinfer.py
++++ b/tests/kernels/mamba/test_gdn_prefill_flashinfer.py
+@@ -1,6 +1,9 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
++from types import SimpleNamespace
++from unittest.mock import Mock
++
+ import pytest
+ import torch
+ 
+@@ -20,6 +23,7 @@ from vllm.model_executor.layers.mamba.checkpoint import (  # noqa: E402
+     MambaPrefillCheckpointMetadata,
+ )
+ from vllm.model_executor.layers.mamba.gdn.qwen_gdn_linear_attn import (
++    QwenGatedDeltaNetAttention,
+     fi_chunk_gated_delta_rule,
+ )  # noqa: E402
+ from vllm.v1.attention.backends.gdn_attn import (  # noqa: E402
+@@ -28,6 +32,72 @@ from vllm.v1.attention.backends.gdn_attn import (  # noqa: E402
+ from vllm.v1.attention.backends.utils import NULL_BLOCK_ID  # noqa: E402
+ 
+ 
++@pytest.mark.parametrize("export_checkpoints", [False, True])
++@pytest.mark.parametrize(
++    ("batched", "scheduled", "can_dispatch_cp"),
++    [(4096, None, False), (8191, None, False), (8192, None, True), (4096, 8192, True)],
++)
++def test_flashinfer_prefill_warmup_routes(
++    monkeypatch, export_checkpoints, batched, scheduled, can_dispatch_cp
++):
++    from vllm.model_executor.layers.mamba.gdn import qwen_gdn_linear_attn as gdn
++
++    prepared = torch.zeros(64, 1, 2)
++    monkeypatch.setattr(gdn, "fused_post_conv_prep", lambda **kwargs: (prepared,) * 5)
++    manager = Mock()
++    manager.get_simultaneous.return_value = (torch.zeros(1, 1, 2, 2),)
++    monkeypatch.setattr(gdn, "current_workspace_manager", lambda: manager)
++    prefill = Mock()
++    monkeypatch.setattr(gdn, "fi_chunk_gated_delta_rule", prefill)
++    layer = SimpleNamespace(
++        prefix="test",
++        tp_size=1,
++        num_k_heads=1,
++        num_v_heads=1,
++        head_k_dim=2,
++        head_v_dim=2,
++        A_log=None,
++        dt_bias=None,
++        beta_scale=1,
++        _prefill_kernels_warmed_up=False,
++        _exports_checkpoints=export_checkpoints,
++        _checkpoint_buffer_spec=None,
++        gdn_prefill_backend="flashinfer",
++        get_state_dtype=lambda: (torch.float32, torch.float32),
++        vllm_config=SimpleNamespace(
++            scheduler_config=SimpleNamespace(
++                max_num_batched_tokens=batched, max_num_scheduled_tokens=scheduled
++            )
++        ),
++        chunk_gated_delta_rule=Mock(),
++    )
++    layer._warmup_flashinfer_prefill_variants = (
++        QwenGatedDeltaNetAttention._warmup_flashinfer_prefill_variants.__get__(layer)
++    )
++    QwenGatedDeltaNetAttention._warmup_prefill_kernels(layer, prepared, 0)
++    layer.chunk_gated_delta_rule.assert_not_called()
++    expected = {(False, True, False, False)}
++    if export_checkpoints:
++        expected.update([(False, True, True, False), (False, True, True, True)])
++    if can_dispatch_cp:
++        for cp in ("auto", False):
++            expected.add((cp, False, False, False))
++            if export_checkpoints:
++                expected.add((cp, False, True, False))
++    calls = [call.kwargs for call in prefill.call_args_list]
++    assert all(c["state_indices"] is not None for c in calls)
++    assert len(calls) == len(expected)
++    assert {
++        (
++            c["use_cp"],
++            c["output_state_indices"] is not None,
++            c["state_checkpoints"] is not None,
++            c["checkpoint_state_indices"] is not None,
++        )
++        for c in calls
++    } == expected
++
++
+ def test_flashinfer_gdn_prefill_passes_cu_seqlens_through(monkeypatch):
+     """FlashInfer accepts int32 cu_seqlens; the wrapper must not cast them."""
+     captured_cu_seqlens = None
+diff --git a/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py b/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py
+index b88c300..db3857e 100644
+--- a/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py
++++ b/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py
+@@ -1924,28 +1924,11 @@ class QwenGatedDeltaNetAttention(GatedDeltaNetAttention):
+             )
+ 
+         try:
+-            self.chunk_gated_delta_rule(
+-                q=q,
+-                k=k,
+-                v=v,
+-                g=g,
+-                beta=beta,
+-                initial_state=state,
+-                output_final_state=True,
+-                cu_seqlens=cu_seqlens,
+-                chunk_indices=chunk_indices,
+-                chunk_offsets=chunk_offsets,
+-                use_qk_l2norm_in_kernel=False,
+-                aiter_prefill_metadata=aiter_prefill_metadata,
+-            )
+             if self.gdn_prefill_backend == "flashinfer":
++                # FlashInfer always reads the indexed state pool in serving.
+                 self._warmup_flashinfer_prefill_variants(q, k, v, g, beta, state)
+-            elif self._exports_checkpoints:
+-                # Storing checkpoints is a kernel variant of its own.
+-                (checkpoint_state,) = current_workspace_manager().get_simultaneous(
+-                    self._checkpoint_buffer_spec
+-                )
+-                fla_chunk_gated_delta_rule(
++            else:
++                self.chunk_gated_delta_rule(
+                     q=q,
+                     k=k,
+                     v=v,
+@@ -1954,10 +1937,31 @@ class QwenGatedDeltaNetAttention(GatedDeltaNetAttention):
+                     initial_state=state,
+                     output_final_state=True,
+                     cu_seqlens=cu_seqlens,
++                    chunk_indices=chunk_indices,
++                    chunk_offsets=chunk_offsets,
+                     use_qk_l2norm_in_kernel=False,
+-                    checkpoint_state=checkpoint_state[:1],
+-                    checkpoint_offsets=torch.zeros(1, device=device, dtype=torch.int32),
++                    aiter_prefill_metadata=aiter_prefill_metadata,
+                 )
++                if self._exports_checkpoints:
++                    # Storing checkpoints is a kernel variant of its own.
++                    (checkpoint_state,) = current_workspace_manager().get_simultaneous(
++                        self._checkpoint_buffer_spec
++                    )
++                    fla_chunk_gated_delta_rule(
++                        q=q,
++                        k=k,
++                        v=v,
++                        g=g,
++                        beta=beta,
++                        initial_state=state,
++                        output_final_state=True,
++                        cu_seqlens=cu_seqlens,
++                        use_qk_l2norm_in_kernel=False,
++                        checkpoint_state=checkpoint_state[:1],
++                        checkpoint_offsets=torch.zeros(
++                            1, device=device, dtype=torch.int32
++                        ),
++                    )
+         except Exception:
+             logger.warning(
+                 "GDN prefill kernel warmup (T=%d) failed for "
+@@ -2026,13 +2030,21 @@ class QwenGatedDeltaNetAttention(GatedDeltaNetAttention):
+         checkpoint_cu_starts = torch.tensor([0, 1], device=q.device)
+         # A one-slot pool, indexed like serving's int32 block-table slots.
+         state_indices = torch.zeros(1, device=q.device, dtype=torch.int32)
+-        for use_cp, write_indices, (state_checkpoints, slots) in itertools.product(
+-            ("auto", False), (None, state_indices), checkpoint_configs
++        scheduler = self.vllm_config.scheduler_config
++        max_tokens = max(
++            scheduler.max_num_batched_tokens, scheduler.max_num_scheduled_tokens or 0
++        )
++        routes: list[tuple[Literal["auto", False], torch.Tensor | None]] = [
++            (False, state_indices)
++        ]
++        if max_tokens >= _FI_GDN_PREFILL_CP_MIN_TOKENS:
++            # Serving passes no separate write rows only on the CP route.
++            # FlashInfer's auto heuristic can still pick its regular kernel.
++            routes.extend([("auto", None), (False, None)])
++        for (use_cp, write_indices), (state_checkpoints, slots) in itertools.product(
++            routes, checkpoint_configs
+         ):
+-            # Write rows rule out CP, and checkpoint slots come with them.
+-            if (use_cp and write_indices is not None) or (
+-                write_indices is None and slots is not None
+-            ):
++            if write_indices is None and slots is not None:
+                 continue
+             has_checkpoint = state_checkpoints is not None
+             fi_chunk_gated_delta_rule(
