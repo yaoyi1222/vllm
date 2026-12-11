@@ -572,12 +572,12 @@ def test_flashinfer_autotune_buckets_cover_drafter_tokens():
     ],
 )
 def test_flashinfer_autotune_runs_dummy_sampler_for_lm_head(
-    is_last_pp_rank,
-    is_pooling,
-    max_reqs,
-    query_len,
-    sampler_max,
-):
+    is_last_pp_rank: bool,
+    is_pooling: bool,
+    max_reqs: int,
+    query_len: int,
+    sampler_max: int | None,
+) -> None:
     """Keep sampler and prefill buckets independent, including verification."""
     runner = _make_runner([])
     runner.max_num_reqs = max_reqs
