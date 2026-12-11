@@ -268,6 +268,8 @@ MAX_FUSED_GDN_MTP_TOKENS = 16  # kMaxMtpTokens in csrc/gdn/fused_gdn_decode.h
 # stream. On GB300, across Qwen3.5/3.8 shapes, quant formats and TP 1-8, the first
 # regression was at 272 tokens (27B BF16 TP8).
 _BA_PROJ_OVERLAP_MAX_TOKENS = 256
+# Short mixed batches don't amortize a separate decode convolution on SM120.
+_SM120_MIXED_PREFILL_CONV_MIN_TOKENS = 256
 # FlashInfer's chunk-parallel (CP) route has a fixed ~175 us cost per call.
 # Up to ~4k tokens the regular route is 1.4-5.7x faster per call.
 _FI_GDN_PREFILL_CP_MIN_TOKENS = 8192
@@ -2354,29 +2356,61 @@ class QwenGatedDeltaNetAttention(GatedDeltaNetAttention):
         # 1.2: Process the remaining part
         conv_input_non_spec = mixed_qkv_non_spec
         prefill_post_conv = None
+        num_decode_tokens = attn_metadata.num_decode_tokens
+        split_non_spec = (
+            spec_sequence_masks is None
+            and attn_metadata.num_prefills > 0
+            and attn_metadata.num_decodes > 0
+        )
         if (
             attn_metadata.num_prefills > 0
-            and attn_metadata.num_decodes == 0
+            and (
+                attn_metadata.num_decodes == 0
+                or (
+                    split_non_spec
+                    and attn_metadata.num_prefill_tokens
+                    >= _SM120_MIXED_PREFILL_CONV_MIN_TOKENS
+                    and current_platform.is_device_capability(120)
+                )
+            )
             and self.conv1d.bias is None
             and self.activation in ("silu", "swish")
             and gdn_prefill_conv_supported(
                 mixed_qkv, conv_weights, conv_state, self.head_k_dim, self.head_v_dim
             )
         ):
-            # Pure prefill: conv + post-conv prep in one kernel.
             assert mixed_qkv_non_spec is not None
             if spec_sequence_masks is not None:
                 a_non_spec = a.index_select(0, non_spec_token_indx)
                 b_non_spec = b.index_select(0, non_spec_token_indx)
             else:
                 a_non_spec, b_non_spec = a, b
+            prefill_input = mixed_qkv_non_spec
+            if split_non_spec:
+                # The metadata builder puts single-token decodes with history first.
+                # Keep raw inputs available for convolution checkpoint export.
+                assert non_spec_state_indices_tensor is not None
+                decode_input = mixed_qkv_non_spec[:num_decode_tokens]
+                prefill_input = mixed_qkv_non_spec[num_decode_tokens:]
+                mixed_qkv_non_spec = causal_conv1d_update(
+                    decode_input,
+                    conv_state,
+                    conv_weights,
+                    activation=self.activation,
+                    conv_state_indices=non_spec_state_indices_tensor[
+                        :num_decode_tokens
+                    ],
+                    out=torch.empty_like(decode_input),
+                )
+                a_non_spec = a_non_spec[num_decode_tokens:]
+                b_non_spec = b_non_spec[num_decode_tokens:]
             prefill_post_conv = gdn_prefill_conv(
-                mixed_qkv_non_spec,
+                prefill_input,
                 conv_weights,
                 conv_state,
-                query_start_loc=non_spec_query_start_loc,
-                cache_indices=non_spec_state_indices_tensor,
-                has_initial_state=has_initial_state,
+                query_start_loc=attn_metadata.prefill_query_start_loc,
+                cache_indices=attn_metadata.prefill_state_indices,
+                has_initial_state=attn_metadata.prefill_has_initial_state,
                 a=a_non_spec,
                 b=b_non_spec,
                 A_log=self.A_log,
@@ -2444,13 +2478,6 @@ class QwenGatedDeltaNetAttention(GatedDeltaNetAttention):
 
         query_spec, key_spec, value_spec = self.rearrange_mixed_qkv(mixed_qkv_spec)
 
-        # Split mixed non-spec-decode+prefill to process independently
-        split_non_spec = (
-            spec_sequence_masks is None
-            and attn_metadata.num_prefills > 0
-            and attn_metadata.num_decodes > 0
-        )
-        num_decode_tokens = attn_metadata.num_decode_tokens
         # AITER's fused prefill when it takes the batch (q/k/v are then raw
         # conv output views).
         fused_prefill = None
