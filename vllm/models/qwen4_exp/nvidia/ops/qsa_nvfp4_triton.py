@@ -192,8 +192,15 @@ def _qsa_nvfp4_splitk_kernel(
             valid[None, :], tl.math.exp2(scores - next_max[:, None]), 0.0
         )
         probabilities_fp16 = probabilities.to(tl.float16)
-        acc_even = tl.dot(probabilities_fp16, value_even, acc=acc_even * alpha[:, None])
-        acc_odd = tl.dot(probabilities_fp16, value_odd, acc=acc_odd * alpha[:, None])
+        acc_even *= alpha[:, None]
+        acc_odd *= alpha[:, None]
+        if GROUP_SIZE == 8 and BLOCK_N == 32:
+            # Put the eight heads on the N side of SM120's m16n8 value MMA.
+            acc_even = tl.dot(value_even.T, probabilities_fp16.T, acc=acc_even.T).T
+            acc_odd = tl.dot(value_odd.T, probabilities_fp16.T, acc=acc_odd.T).T
+        else:
+            acc_even = tl.dot(probabilities_fp16, value_even, acc=acc_even)
+            acc_odd = tl.dot(probabilities_fp16, value_odd, acc=acc_odd)
         normalizer = normalizer * alpha + tl.sum(probabilities, axis=1)
         max_value = next_max
 
