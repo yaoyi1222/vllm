@@ -1,0 +1,66 @@
+diff --git a/vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py b/vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py
+index 778fdd1..11c3c4c 100644
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py
+@@ -192,8 +192,15 @@ def _qsa_nvfp4_splitk_kernel(
+             valid[None, :], tl.math.exp2(scores - next_max[:, None]), 0.0
+         )
+         probabilities_fp16 = probabilities.to(tl.float16)
+-        acc_even = tl.dot(probabilities_fp16, value_even, acc=acc_even * alpha[:, None])
+-        acc_odd = tl.dot(probabilities_fp16, value_odd, acc=acc_odd * alpha[:, None])
++        acc_even *= alpha[:, None]
++        acc_odd *= alpha[:, None]
++        if GROUP_SIZE == 8 and BLOCK_N >= 32:
++            # Put the eight heads on the N side of SM120's m16n8 value MMA.
++            acc_even = tl.dot(value_even.T, probabilities_fp16.T, acc=acc_even.T).T
++            acc_odd = tl.dot(value_odd.T, probabilities_fp16.T, acc=acc_odd.T).T
++        else:
++            acc_even = tl.dot(probabilities_fp16, value_even, acc=acc_even)
++            acc_odd = tl.dot(probabilities_fp16, value_odd, acc=acc_odd)
+         normalizer = normalizer * alpha + tl.sum(probabilities, axis=1)
+         max_value = next_max
+ 
+@@ -259,15 +266,17 @@ _SPLIT_MAX_REGISTERS = 168
+ 
+ 
+ def _launch_config(
+-    num_rows: int, num_kv_heads: int, selection_width: int
++    num_rows: int, num_kv_heads: int, selection_width: int, group_size: int
+ ) -> tuple[int, int]:
+     """(BLOCK_N, NUM_SPLITS): power-of-two splits, up to 64 and one per tile,
+     until the grid fills one wave."""
+-    # SM120 (GDDR7) is faster with 32-token tiles, GB10 (LPDDR5X) with 16. SM11x
+-    # (LPDDR5X) is untuned; 32-token tiles spill there.
++    # GB10 is faster with 16-token tiles; 32-token tiles spill on SM11x.
+     BLOCK_N = 32 if current_platform.is_device_capability(120) else 16
+     num_sms = current_platform.num_compute_units()
+     target = max(_CTAS_PER_SM * num_sms // (num_rows * num_kv_heads), 1)
++    if BLOCK_N == 32 and group_size == 8 and target == 1 and selection_width >= 64:
++        # A full grid can process more values per iteration without losing splits.
++        return 64, 1
+     return BLOCK_N, min(
+         1 << (target.bit_length() - 1), 64, cdiv(selection_width, BLOCK_N)
+     )
+@@ -388,7 +397,9 @@ def qsa_nvfp4_triton(
+     if not q.shape[0]:
+         return
+     selection_width = qsa_selection_width(block_ids.shape[1], compress_ratio)
+-    config = _launch_config(q.shape[0], k.shape[2], selection_width)
++    config = _launch_config(
++        q.shape[0], k.shape[2], selection_width, q.shape[1] // k.shape[2]
++    )
+     gate = gate.view_as(q)
+     _launch(
+         q,
+@@ -418,9 +429,10 @@ def warmup_qsa_nvfp4_triton(
+     head_dim = cache_head_size * 16 // 9  # inverts nvfp4_kv_cache_full_dim
+     key_cache = kv_cache.transpose(1, 2)[..., :cache_head_size]
+     selection_width = qsa_selection_width(block_topk, compress_ratio)
++    group_size = num_query_heads // key_cache.shape[2]
+     configs = sorted(
+         {
+-            _launch_config(num_rows, key_cache.shape[2], selection_width)
++            _launch_config(num_rows, key_cache.shape[2], selection_width, group_size)
+             for num_rows in range(1, 8193)
+         }
+     )

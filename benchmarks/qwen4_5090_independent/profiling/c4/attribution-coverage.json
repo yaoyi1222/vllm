@@ -1,0 +1,49 @@
+{
+  "method": {
+    "CUDA graph replay; enclosing scope only": {
+      "count": 2439450,
+      "sum_us": 11656435.339,
+      "pct_gpu_sum": 34.722119442783466
+    },
+    "GPU External id": {
+      "count": 312015,
+      "sum_us": 10095898.912,
+      "pct_gpu_sum": 30.073602924889155
+    },
+    "enclosing scope only": {
+      "count": 133360,
+      "sum_us": 8349703.915,
+      "pct_gpu_sum": 24.872047775917988
+    },
+    "unattributed": {
+      "count": 16800,
+      "sum_us": 3468594.981,
+      "pct_gpu_sum": 10.332229856409386
+    }
+  },
+  "corr_state": {
+    "matched": {
+      "count": 2901625,
+      "sum_us": 33570633.147,
+      "pct_gpu_sum": 100.0
+    }
+  },
+  "graph": {
+    "0": {
+      "count": 462175,
+      "sum_us": 21914197.808,
+      "pct_gpu_sum": 65.27788055721652
+    },
+    "1": {
+      "count": 2439450,
+      "sum_us": 11656435.339,
+      "pct_gpu_sum": 34.722119442783466
+    }
+  },
+  "module_hint_or_enclosing_module": {
+    "False": {
+      "count": 2901625,
+      "sum_us": 33570633.147
+    }
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "mergedAt": null,
+    "number": 67682,
+    "state": "OPEN",
+    "title": "[Bug][Perf] Run _dummy_sampler_run during flashinfer_autotune for LM-head GEMM",
+    "url": "https://github.com/vllm-project/vllm/pull/67682"
+  },
+  {
+    "mergedAt": "2026-11-25T03:32:05Z",
+    "number": 69135,
+    "state": "MERGED",
+    "title": "[Perf][Kernel][GDN] Fuse the prefill causal conv1d + post-conv prep into one CUDA kernel",
+    "url": "https://github.com/vllm-project/vllm/pull/69135"
+  },
+  {
+    "mergedAt": null,
+    "number": 69231,
+    "state": "OPEN",
+    "title": "[Kernel][Perf] Marlin: cap the K split for GEMMs with few output tiles",
+    "url": "https://github.com/vllm-project/vllm/pull/69231"
+  },
+  {
+    "mergedAt": null,
+    "number": 71075,
+    "state": "OPEN",
+    "title": "[Perf][GDN] Slice spec-prefix mixed batches to enable fused MTP decode",
+    "url": "https://github.com/vllm-project/vllm/pull/71075"
+  },
+  {
+    "mergedAt": "2026-12-08T03:21:37Z",
+    "number": 72560,
+    "state": "MERGED",
+    "title": "[Perf][Qwen4Exp] SM120 split-K plans for the fused HC down+SiLU kernel",
+    "url": "https://github.com/vllm-project/vllm/pull/72560"
+  },
+  {
+    "mergedAt": "2026-12-10T14:45:37Z",
+    "number": 73348,
+    "state": "MERGED",
+    "title": "[Perf][Qwen4Exp] Use the Triton HC up+gate-mix kernel on SM120 above 32 tokens",
+    "url": "https://github.com/vllm-project/vllm/pull/73348"
+  },
+  {
+    "mergedAt": null,
+    "number": 73421,
+    "state": "OPEN",
+    "title": "[Kernel] Add opt-in SM120 CUDA kernel for Qwen4Exp hc_combine_norm",
+    "url": "https://github.com/vllm-project/vllm/pull/73421"
+  },
+  {
+    "mergedAt": null,
+    "number": 73422,
+    "state": "OPEN",
+    "title": "[Kernel] Add opt-in SM120 NVFP4 QSA decode kernel for Qwen4Exp",
+    "url": "https://github.com/vllm-project/vllm/pull/73422"
+  },
+  {
+    "mergedAt": null,
+    "number": 56838,
+    "state": "OPEN",
+    "title": "[Performance] Elide slow detokenizer delta suffix copy",
+    "url": "https://github.com/vllm-project/vllm/pull/56838"
+  },
+  {
+    "mergedAt": null,
+    "number": 60498,
+    "state": "CLOSED",
+    "title": "[Perf] Reduce multiprocess Prometheus logger CPU by 28% (3.64 s -> 2.62 s)",
+    "url": "https://github.com/vllm-project/vllm/pull/60498"
+  }
+]

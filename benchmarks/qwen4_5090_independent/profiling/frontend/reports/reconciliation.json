@@ -1,0 +1,28 @@
+{
+  "capture_complete": true,
+  "reconciled_groups": [
+    "c1-s0-t0",
+    "c1-s0-t1",
+    "c1-s0-t2",
+    "c1-s1-t0",
+    "c1-s1-t1",
+    "c1-s1-t2",
+    "c1-s2-t0",
+    "c1-s2-t1",
+    "c1-s2-t2",
+    "c1-s3-t0",
+    "c1-s3-t1",
+    "c1-s3-t2",
+    "c1-s4-t0",
+    "c1-s4-t1",
+    "c1-s4-t2",
+    "c1-s5-t0",
+    "c1-s5-t1",
+    "c1-s5-t2",
+    "c4-all"
+  ],
+  "reconciled_requests": 36,
+  "reconciled_output_tokens": 9212,
+  "pending_frontend_files": [],
+  "complete": true
+}

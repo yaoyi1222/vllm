@@ -1,0 +1,46 @@
+{
+  "observed_event_span": {
+    "start_us": 6116162445391.396,
+    "end_us": 6116229561472.834,
+    "wall_us": 67116081.438
+  },
+  "profiler_trace_marker_span": {
+    "start_us": 6116162445391.396,
+    "end_us": 6116229561472.834,
+    "wall_us": 67116081.438
+  },
+  "by_device": [
+    {
+      "device": "0",
+      "activities": "kernels",
+      "first_us": 6116162575333.053,
+      "last_end_us": 6116229543105.892,
+      "first_to_last_us": 66967772.839,
+      "summed_activity_us": 33441306.615,
+      "busy_union_us": 30688101.296,
+      "overlap_wall_us": 2423054.321,
+      "sum_minus_union_us": 2753205.319,
+      "internal_idle_us": 36279671.543,
+      "internal_gap_count": 873837,
+      "largest_internal_gap_us": 14131015.117,
+      "peak_concurrent_activities": 4,
+      "busy_pct_of_first_to_last": 45.82517828355818
+    },
+    {
+      "device": "0",
+      "activities": "all_gpu_activities",
+      "first_us": 6116162575333.053,
+      "last_end_us": 6116229543105.892,
+      "first_to_last_us": 66967772.839,
+      "summed_activity_us": 33570633.147,
+      "busy_union_us": 30814369.657,
+      "overlap_wall_us": 2426112.492,
+      "sum_minus_union_us": 2756263.49,
+      "internal_idle_us": 36153403.182,
+      "internal_gap_count": 967685,
+      "largest_internal_gap_us": 14131015.117,
+      "peak_concurrent_activities": 4,
+      "busy_pct_of_first_to_last": 46.01372921730891
+    }
+  ]
+}

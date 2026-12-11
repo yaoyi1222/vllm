@@ -45,7 +45,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     directory = args.directory
-    results = {"replays": {}, "phases": {}, "quality": {}, "same_full_output_by_round": {}}
+    results = {"replays": {}, "phases": {}, "quality": {}, "long_context": {},
+               "same_full_output_by_round": {}}
     for level in (1, 4):
         reports = {p.name.rsplit("-", 1)[0]: load(directory, p.name)
                    for p in sorted(directory.glob(f"*-c{level}.json"))}
@@ -68,6 +69,19 @@ def main():
         results["quality"][path.name.removesuffix("-quality.json")] = {
             "passed": obj["passed"],
             "tasks": {t["task"]: t["score"]["criteria"] for t in obj["tasks"]}}
+    long_protocol = None
+    for path in sorted(directory.glob("*-long.json")):
+        obj = load(directory, path.name)
+        current = (obj["script_sha256"], obj["trace_sha256"], len(obj["pairs"]))
+        if long_protocol is None:
+            long_protocol = current
+        if current != long_protocol:
+            raise ValueError("Incompatible long-context protocols")
+        assert all(r["cached"] == 0 and r["output"] == 1
+                   for pair in obj["pairs"] for r in pair["requests"])
+        results["long_context"][path.name.removesuffix("-long.json")] = {
+            "prompt_tokens_s": obj["prompt_tokens_s"], "median_ttft_ms": obj["median_ttft_ms"],
+            "samples": len(obj["pairs"])}
     args.out.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
 
 

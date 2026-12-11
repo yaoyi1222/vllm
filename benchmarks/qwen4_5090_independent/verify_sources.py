@@ -23,15 +23,18 @@ def main():
     commits = {"attention": "f869c66b8129f95fa9457b20b6ffb6934f304a50",
                "gdn": "053b2c36b79d370cd9d8c5dbc73ee4773a67cdee",
                "tokenizer": "556a5b1877fdca7c18c5d1e4deca02f23736d882"}
-    arms = {"attention": ["attention"], "gdn": ["gdn"], "tokenizer": ["tokenizer"],
-            "stock-repeat": [], "combined": list(modules)}
+    v2 = "1cdc86742df9cc6631341b43f37113b2b79384fa"
+    arms = {"attention": {"attention": commits["attention"]}, "gdn": {"gdn": commits["gdn"]},
+            "tokenizer": {"tokenizer": commits["tokenizer"]}, "stock-repeat": {},
+            "attention-v2": {"attention": v2}, "stock-long-repeat": {},
+            "combined": {**commits, "attention": v2}, "combined-reviewed": commits}
     verified = {}
     for arm, changes in arms.items():
         evidence = args.results / f"{arm}-sha256.txt"
         recorded = dict(reversed(line.split(maxsplit=1)) for line in evidence.read_text().splitlines())
         verified[arm] = {}
         for part, names in modules.items():
-            ref = commits[part] if part in changes else base
+            ref = changes.get(part, base)
             for name in names:
                 data = subprocess.check_output(["git", "-C", str(args.repo), "show", f"{ref}:{name}"])
                 expected = hashlib.sha256(data).hexdigest()

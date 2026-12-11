@@ -1,0 +1,95 @@
+workload,phase,kernel_family,calls,sum_ms,mean_us,share_of_partition_pct
+C1,all_phases,CUTLASS MXFP8 dense GEMM,767809,17854.023,23.2532,34.515
+C1,all_phases,Other kernels,2494616,7797.619,3.1258,15.0742
+C1,all_phases,CUTLASS grouped GEMM,381520,6594.994,17.2861,12.7493
+C1,all_phases,Hyper-connection kernels,1154098,5968.975,5.172,11.5391
+C1,all_phases,QSA NVFP4 attention,47690,3294.611,69.0839,6.3691
+C1,all_phases,BF16 tensor-core GEMM,36743,2850.987,77.5927,5.5115
+C1,all_phases,Gated Delta Rule kernels,143070,2428.93,16.9772,4.6956
+C1,all_phases,Marlin GEMM,143580,1808.345,12.5947,3.4959
+C1,all_phases,MXFP8 quantization,767809,1577.337,2.0543,3.0493
+C1,all_phases,Other QSA kernels,150798,876.098,5.8097,1.6937
+C1,all_phases,gpu_memset,251653,312.862,1.2432,0.6048
+C1,all_phases,GDN convolution,5430,296.112,54.5327,0.5724
+C1,all_phases,gpu_memcpy,75883,67.393,0.8881,0.1303
+C1,decode,CUTLASS MXFP8 dense GEMM,734080,7036.22,9.5851,27.4936
+C1,decode,Other kernels,2339888,5838.776,2.4953,22.8147
+C1,decode,Hyper-connection kernels,1110296,4140.909,3.7296,16.1804
+C1,decode,CUTLASS grouped GEMM,367040,3989.701,10.8699,15.5895
+C1,decode,Marlin GEMM,137640,1691.813,12.2916,6.6107
+C1,decode,MXFP8 quantization,734080,1425.226,1.9415,5.569
+C1,decode,Other QSA kernels,146816,498.828,3.3976,1.9491
+C1,decode,Gated Delta Rule kernels,137640,438.267,3.1842,1.7125
+C1,decode,gpu_memset,229400,271.769,1.1847,1.0619
+C1,decode,QSA NVFP4 attention,45880,206.852,4.5086,0.8083
+C1,decode,gpu_memcpy,59648,53.841,0.9026,0.2104
+C1,prefill,QSA NVFP4 attention,1810,3087.758,1705.9439,17.3667
+C1,prefill,BF16 tensor-core GEMM,36743,2850.987,77.5927,16.035
+C1,prefill,CUTLASS MXFP8 dense GEMM,28960,2628.238,90.7541,14.7822
+C1,prefill,CUTLASS grouped GEMM,14480,2605.293,179.9235,14.6532
+C1,prefill,Gated Delta Rule kernels,5430,1990.663,366.6046,11.1962
+C1,prefill,Hyper-connection kernels,43802,1828.066,41.7348,10.2817
+C1,prefill,Other kernels,107038,1808.105,16.8922,10.1695
+C1,prefill,Other QSA kernels,3982,377.27,94.7439,2.1219
+C1,prefill,GDN convolution,5430,296.112,54.5327,1.6654
+C1,prefill,MXFP8 quantization,28960,146.474,5.0578,0.8238
+C1,prefill,Marlin GEMM,5940,116.532,19.6182,0.6554
+C1,prefill,gpu_memset,22253,41.093,1.8466,0.2311
+C1,prefill,gpu_memcpy,1928,3.143,1.6302,0.0177
+C1,unassigned,CUTLASS MXFP8 dense GEMM,4769,8189.566,1717.2502,98.0041
+C1,unassigned,Other kernels,47690,150.738,3.1608,1.8039
+C1,unassigned,gpu_memcpy,14307,10.409,0.7275,0.1246
+C1,unassigned,MXFP8 quantization,4769,5.636,1.1819,0.0675
+C4,all_phases,CUTLASS MXFP8 dense GEMM,338100,9024.955,26.6932,26.8835
+C4,all_phases,Other kernels,1182797,5252.474,4.4407,15.646
+C4,all_phases,CUTLASS grouped GEMM,168000,4915.014,29.256,14.6408
+C4,all_phases,Hyper-connection kernels,508200,3611.036,7.1055,10.7565
+C4,all_phases,QSA NVFP4 attention,21000,3212.531,152.9777,9.5695
+C4,all_phases,BF16 tensor-core GEMM,36540,2863.713,78.372,8.5304
+C4,all_phases,Gated Delta Rule kernels,67920,2221.195,32.7031,6.6165
+C4,all_phases,Marlin GEMM,68010,895.756,13.1709,2.6683
+C4,all_phases,MXFP8 quantization,338100,769.447,2.2758,2.292
+C4,all_phases,Other QSA kernels,67040,647.839,9.6635,1.9298
+C4,all_phases,gpu_memset,67334,94.081,1.3972,0.2802
+C4,all_phases,gpu_memcpy,38104,35.246,0.925,0.105
+C4,all_phases,GDN convolution,480,27.347,56.9734,0.0815
+C4,decode,CUTLASS MXFP8 dense GEMM,307200,2968.249,9.6623,25.2512
+C4,decode,Other kernels,1021296,2712.589,2.656,23.0762
+C4,decode,CUTLASS grouped GEMM,153600,2288.741,14.9007,19.4705
+C4,decode,Hyper-connection kernels,464640,1770.297,3.81,15.0601
+C4,decode,Marlin GEMM,57600,712.242,12.3653,6.0591
+C4,decode,MXFP8 quantization,307200,620.777,2.0208,5.281
+C4,decode,Other QSA kernels,61440,260.344,4.2374,2.2148
+C4,decode,Gated Delta Rule kernels,57600,226.836,3.9381,1.9297
+C4,decode,QSA NVFP4 attention,19200,119.935,6.2466,1.0203
+C4,decode,gpu_memset,43650,51.785,1.1864,0.4405
+C4,decode,gpu_memcpy,24964,23.104,0.9255,0.1966
+C4,mixed,QSA NVFP4 attention,1640,2825.53,1722.8844,16.8611
+C4,mixed,BF16 tensor-core GEMM,33292,2605.525,78.2628,15.5482
+C4,mixed,CUTLASS MXFP8 dense GEMM,26240,2399.977,91.4625,14.3217
+C4,mixed,CUTLASS grouped GEMM,13120,2389.197,182.1034,14.2573
+C4,mixed,Other kernels,130836,2328.395,17.7963,13.8945
+C4,mixed,Gated Delta Rule kernels,9840,1818.153,184.7717,10.8497
+C4,mixed,Hyper-connection kernels,39688,1671.497,42.1159,9.9745
+C4,mixed,Other QSA kernels,5248,368.941,70.3013,2.2016
+C4,mixed,Marlin GEMM,9840,171.964,17.476,1.0262
+C4,mixed,MXFP8 quantization,26240,132.55,5.0514,0.791
+C4,mixed,gpu_memset,21830,38.655,1.7707,0.2307
+C4,mixed,gpu_memcpy,6622,7.296,1.1019,0.0435
+C4,prefill,QSA NVFP4 attention,160,267.066,1669.1614,17.0456
+C4,prefill,BF16 tensor-core GEMM,3248,258.188,79.4914,16.479
+C4,prefill,CUTLASS grouped GEMM,1280,237.077,185.216,15.1315
+C4,prefill,CUTLASS MXFP8 dense GEMM,2560,234.879,91.7498,14.9913
+C4,prefill,Gated Delta Rule kernels,480,176.206,367.0956,11.2464
+C4,prefill,Hyper-connection kernels,3872,169.242,43.7092,10.802
+C4,prefill,Other kernels,9665,149.423,15.4602,9.537
+C4,prefill,GDN convolution,480,27.347,56.9734,1.7455
+C4,prefill,Other QSA kernels,352,18.554,52.7106,1.1842
+C4,prefill,MXFP8 quantization,2560,13.29,5.1913,0.8482
+C4,prefill,Marlin GEMM,570,11.551,20.2643,0.7372
+C4,prefill,gpu_memset,1854,3.641,1.964,0.2324
+C4,prefill,gpu_memcpy,218,0.306,1.4048,0.0195
+C4,unassigned,CUTLASS MXFP8 dense GEMM,2100,3421.85,1629.4522,98.0111
+C4,unassigned,Other kernels,21000,62.068,2.9556,1.7778
+C4,unassigned,gpu_memcpy,6300,4.539,0.7204,0.13
+C4,unassigned,MXFP8 quantization,2100,2.83,1.3477,0.0811

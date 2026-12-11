@@ -1,0 +1,31 @@
+{
+  "available": true,
+  "group": "c4-all",
+  "window": "client work_start_ns to work_end_ns",
+  "client_work_wall_us": 67109513.509,
+  "worker_clock_base_unix_ns": 1790857026000000000,
+  "work_start_unix_ns": 1796973188446950419,
+  "work_end_unix_ns": 1796973255556463928,
+  "step_counts": {
+    "inside": 2104,
+    "inside_empty": 4
+  },
+  "gpu": [
+    {
+      "device": "0",
+      "client_wall_us": 67109513.509,
+      "busy_union_us": 30814369.657,
+      "overlap_wall_us": 2426112.492,
+      "summed_gpu_us": 33570633.147,
+      "idle_inside_client_window_us": 36295143.852,
+      "first_gpu_after_client_start_us": 128382.634,
+      "last_gpu_before_client_end_us": 13358.036,
+      "peak_concurrency": 4,
+      "client_window_busy_pct": 45.91654453413302
+    }
+  ],
+  "all_full_event_counts_match": true,
+  "recorded_gpu_us": 33570633.147,
+  "gpu_before_us": 0.0,
+  "gpu_after_us": 0.0
+}

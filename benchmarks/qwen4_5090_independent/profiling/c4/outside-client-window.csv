@@ -1,0 +1,3 @@
+category,name,count,full_us,before_us,inside_us,after_us,fully_before_count,fully_after_count,positive_overlap_count,pct_inside_gpu_activity
+Trace,PyTorch Profiler (0),1,67116081.438,1559.023,67109513.509,5008.906,0,0,1,
+cuda_runtime,cudaDeviceSynchronize,1,55.521,0.0,0.0,55.521,0,1,0,

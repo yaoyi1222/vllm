@@ -1,0 +1,87 @@
+/workspace/independent/test-deps/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+......                                                                   [100%]
+=============================== warnings summary ===============================
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_correctness[1-16]
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_correctness[64-16]
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_correctness[256-16]
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_correctness[256-32]
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/triton/compiler/code_generator.py:643: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+    init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+
+tests/models/qwen4_exp/test_qsa_reference.py: 41 warnings
+  /usr/local/lib/python3.14/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:410: DeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+    capacity = cutlass.utils.SmemAllocator.capacity_in_bytes() - cls.MBAR_RESERVE
+
+tests/models/qwen4_exp/test_qsa_reference.py: 12 warnings
+  /usr/local/lib/python3.14/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:332: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:225: DeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+    assert self.smem_bytes <= cutlass.utils.SmemAllocator.capacity_in_bytes()
+
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:259: DeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+    > cutlass.utils.SmemAllocator.capacity_in_bytes()
+
+tests/models/qwen4_exp/test_qsa_reference.py: 10 warnings
+  /usr/local/lib/python3.14/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/kernel_moe_mxfp8_mxfp4_fc2_finalize.py:68: DeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+    cutlass.utils.SmemAllocator.capacity_in_bytes() - Sm12xGemmConfig.MBAR_RESERVE
+
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:376: DeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/flashinfer/cute_dsl/availability.py:136: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/flashinfer/attention/prims_ts/kernels/mla_decode/helpers/nvfp4_kv.py:27: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/flashinfer/attention/prims_ts/kernels/fmha_decode/fmha_decode_resources/tmem_transformed_kv.py:23: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+tests/models/qwen4_exp/test_qsa_reference.py::test_qsa_nvfp4_triton_owner_correctness
+  /usr/local/lib/python3.14/dist-packages/vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4.py:162: ExperimentalWarning: 'get_q_token_kv_block_sparse_workspace_size' is an experimental FlashInfer API: it provides no compatibility guarantees and may change or be removed without deprecation.
+    return get_q_token_kv_block_sparse_workspace_size(
+
+tests/models/qwen4_exp/test_qsa_reference.py: 165 warnings
+  /usr/local/lib/python3.14/dist-packages/flashinfer/attention/prims_ts/_hardware.py:72: DeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 138 deselected, 252 warnings in 15.42s

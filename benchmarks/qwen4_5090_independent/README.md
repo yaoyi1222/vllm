@@ -1,6 +1,6 @@
 # Independent Qwen4 optimizations on RTX 5090
 
-Each code branch has exactly one parent, upstream vLLM `a7969e711d0c399ab6e652d833873969d54ad5e4`. This branch stores benchmark inputs, scripts and measurements for the fork draft PRs. The runtime branches can be applied directly to their common upstream parent.
+Each code branch has exactly one parent, upstream vLLM `a7969e711d0c399ab6e652d833873969d54ad5e4`. This branch stores benchmark inputs, scripts and measurements for the fork draft PRs. The runtime branches can be applied directly to their common upstream parent. The [complete per-operation profile](profiling/README.md) reports GPU kernels, CUDA APIs, CPU operations and stage accounting.
 
 The checkpoint is `local-inference-lab/Qwen4-35B-A3B-NVFP4` at `ec22828e5c35e505b43c195133deb49a97e1c851`. The NVIDIA RTX 5090 reports 32,607 MiB, driver 595.91.07 and a 450 W power cap. The image is `vllm/vllm-openai@sha256:3dc0e930309e7a7806f4616a2d147666ad51fa4c41bb3c56e8a25a9dc8b9e26d`. It contains vLLM `0.35.0rc1.dev714+ga7969e711`, PyTorch `2.14.0+cu132`, Transformers `5.27.0` and FlashInfer `0.7.6.post1`.
 
@@ -18,7 +18,7 @@ bash run_arm.sh only-qsa attention
 bash run_arm.sh only-conv gdn
 bash run_arm.sh only-detokenizer tokenizer
 bash run_arm.sh second-stock stock
-bash run_arm.sh all-three combined
+bash run_arm.sh all-three combined-reviewed
 ```
 
 Each candidate server loads one change and restores the source after it exits. Each serving arm runs the same four-concurrent-session replay, cold and mixed first-token diagnostics and two fixed-tool-response tasks. The separate serial-session replay measures interactive agent throughput. The first historical control in this dataset measured four concurrent sessions and phases. The closing control includes serial and concurrent replays. The phase diagnostic sends a 34,136-token context while three other streams are decoding and verifies overlap from token timestamps.

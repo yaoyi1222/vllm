@@ -1,0 +1,162 @@
+{
+  "python": "3.14.11",
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "prometheus_client": "0.24.1",
+  "source": "/usr/local/lib/python3.14/dist-packages/vllm/v1/metrics/loggers.py",
+  "modes": {
+    "C1": {
+      "mode": "C1",
+      "rounds": [
+        {
+          "cpu_ns": 72407820,
+          "wall_ns": 72410436
+        },
+        {
+          "cpu_ns": 72001000,
+          "wall_ns": 72003135
+        },
+        {
+          "cpu_ns": 72390300,
+          "wall_ns": 72442706
+        },
+        {
+          "cpu_ns": 71783080,
+          "wall_ns": 71791509
+        },
+        {
+          "cpu_ns": 71805519,
+          "wall_ns": 71807709
+        },
+        {
+          "cpu_ns": 71717370,
+          "wall_ns": 71719476
+        },
+        {
+          "cpu_ns": 72119190,
+          "wall_ns": 72145988
+        },
+        {
+          "cpu_ns": 72485200,
+          "wall_ns": 72494948
+        },
+        {
+          "cpu_ns": 72533970,
+          "wall_ns": 72588450
+        },
+        {
+          "cpu_ns": 73143321,
+          "wall_ns": 73145435
+        },
+        {
+          "cpu_ns": 73154511,
+          "wall_ns": 73156745
+        }
+      ],
+      "median_net_cpu_ms": 72.3903,
+      "median_net_wall_ms": 72.410436,
+      "requests": 18,
+      "output_tokens": 4606,
+      "record_calls": 4805,
+      "expected_operation_counts": {
+        "Histogram.observe": 9446,
+        "Counter.inc": 46874,
+        "Gauge.set": 24025,
+        "PrometheusStatLogger.record": 4805
+      },
+      "replayed_operation_counts": {
+        "PrometheusStatLogger.record": 4805,
+        "Counter.inc": 46874,
+        "Gauge.set": 24025,
+        "Histogram.observe": 9446
+      },
+      "count_delta": {
+        "Counter.inc": 0,
+        "Gauge.set": 0,
+        "Histogram.observe": 0,
+        "PrometheusStatLogger.record": 0
+      },
+      "us_per_call": 15.065619146722165,
+      "us_per_generated_token": 15.716521927920105,
+      "ms_per_request": 4.021683333333333,
+      "uninstrumented_replay_wall_s": 50.068652936,
+      "logger_cpu_as_pct_control_wall": 0.1445820803138693
+    },
+    "C4": {
+      "mode": "C4",
+      "rounds": [
+        {
+          "cpu_ns": 34629294,
+          "wall_ns": 34630711
+        },
+        {
+          "cpu_ns": 34659394,
+          "wall_ns": 34660652
+        },
+        {
+          "cpu_ns": 34819044,
+          "wall_ns": 34820446
+        },
+        {
+          "cpu_ns": 34944354,
+          "wall_ns": 34945509
+        },
+        {
+          "cpu_ns": 34843024,
+          "wall_ns": 34853177
+        },
+        {
+          "cpu_ns": 34858014,
+          "wall_ns": 34859167
+        },
+        {
+          "cpu_ns": 34873884,
+          "wall_ns": 34875278
+        },
+        {
+          "cpu_ns": 34919634,
+          "wall_ns": 34920827
+        },
+        {
+          "cpu_ns": 34936725,
+          "wall_ns": 34945579
+        },
+        {
+          "cpu_ns": 34869214,
+          "wall_ns": 34870627
+        },
+        {
+          "cpu_ns": 35055614,
+          "wall_ns": 35056883
+        }
+      ],
+      "median_net_cpu_ms": 34.869214,
+      "median_net_wall_ms": 34.870627,
+      "requests": 18,
+      "output_tokens": 4606,
+      "record_calls": 2104,
+      "expected_operation_counts": {
+        "Histogram.observe": 6927,
+        "Counter.inc": 20956,
+        "Gauge.set": 10520,
+        "PrometheusStatLogger.record": 2104
+      },
+      "replayed_operation_counts": {
+        "PrometheusStatLogger.record": 2104,
+        "Counter.inc": 20956,
+        "Gauge.set": 10520,
+        "Histogram.observe": 6927
+      },
+      "count_delta": {
+        "Counter.inc": 0,
+        "Gauge.set": 0,
+        "Histogram.observe": 0,
+        "PrometheusStatLogger.record": 0
+      },
+      "us_per_call": 16.572820342205322,
+      "us_per_generated_token": 7.570389491966999,
+      "ms_per_request": 1.9371785555555556,
+      "uninstrumented_replay_wall_s": 42.294655917,
+      "logger_cpu_as_pct_control_wall": 0.08244354574825752
+    }
+  }
+}
