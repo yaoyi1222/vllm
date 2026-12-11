@@ -523,6 +523,7 @@ def causal_conv1d_fn(
     null_block_id: int = NULL_BLOCK_ID,
     metadata=None,
     validate_data=False,
+    num_prefix_chunks: int | None = None,
 ):
     """Support varlen + continuous batching when x is 2D tensor.
 
@@ -564,6 +565,8 @@ def causal_conv1d_fn(
         in this case, the kernel will not process entries at
         indices 0 and 3
     out: same shape as `x`
+    num_prefix_chunks: number of convolution chunks in a prefix of the supplied
+        metadata. Input tensors and sequence offsets must describe that prefix.
     """
     if isinstance(activation, bool) and activation:
         activation = "silu"
@@ -713,8 +716,11 @@ def causal_conv1d_fn(
             return tot
 
     def grid(META):
+        num_chunks = num_program(META, args)
         return (
-            num_program(META, args),
+            num_chunks
+            if num_prefix_chunks is None
+            else min(num_prefix_chunks, num_chunks),
             triton.cdiv(dim, META["BLOCK_N"]),
         )
 
