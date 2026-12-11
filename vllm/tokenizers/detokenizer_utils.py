@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
+from functools import partial
 
 from vllm.tokenizers import TokenizerLike
 
@@ -15,9 +17,11 @@ def _replace_none_with_empty(tokens: list[str | None]):
 
 
 def _convert_tokens_to_string_with_added_encoders(
-    tokenizer: TokenizerLike,
     output_tokens: list[str],
-    skip_special_tokens: bool,
+    *,
+    convert_tokens_to_string: Callable[[list[str]], str],
+    added_tokens: frozenset[str],
+    special_tokens: frozenset[str],
     spaces_between_special_tokens: bool,
 ) -> str:
     # Adapted from
@@ -30,17 +34,10 @@ def _convert_tokens_to_string_with_added_encoders(
 
     sub_texts: list[str] = []
     current_sub_text: list[str] = []
-    convert_tokens_to_string = tokenizer.convert_tokens_to_string
-    added_vocab_set = set(tokenizer.get_added_vocab())
-    all_special_tokens = (
-        set(tokenizer.all_special_tokens) if skip_special_tokens else ()
-    )
-
     for token in output_tokens:
-        # Use precomputed set for skip-special check
-        if token in all_special_tokens:
+        if token in special_tokens:
             continue
-        if token in added_vocab_set:
+        if token in added_tokens:
             if current_sub_text:
                 sub_texts.append(convert_tokens_to_string(current_sub_text))
                 current_sub_text.clear()
@@ -52,6 +49,26 @@ def _convert_tokens_to_string_with_added_encoders(
     if spaces_between_special_tokens:
         return " ".join(sub_texts)
     return "".join(sub_texts)
+
+
+def get_tokens_to_string(
+    tokenizer: TokenizerLike,
+    skip_special_tokens: bool,
+    spaces_between_special_tokens: bool,
+) -> Callable[[list[str]], str]:
+    """Prepare the conversion shared by all decode windows of a request."""
+    convert = tokenizer.convert_tokens_to_string
+    if tokenizer.is_fast or not (added_vocab := tokenizer.get_added_vocab()):
+        return convert
+    return partial(
+        _convert_tokens_to_string_with_added_encoders,
+        convert_tokens_to_string=convert,
+        added_tokens=frozenset(added_vocab),
+        special_tokens=frozenset(tokenizer.all_special_tokens)
+        if skip_special_tokens
+        else frozenset(),
+        spaces_between_special_tokens=spaces_between_special_tokens,
+    )
 
 
 # 5 is an arbitrary value that should work for all
@@ -223,6 +240,8 @@ def detokenize_incrementally(
     read_offset: int,
     skip_special_tokens: bool = False,
     spaces_between_special_tokens: bool = True,
+    *,
+    tokens_to_string: Callable[[list[str]], str] | None = None,
 ) -> tuple[list[str], str, int, int]:
     """Detokenizes the input ids incrementally and returns the new tokens
     and the new text.
@@ -247,6 +266,8 @@ def detokenize_incrementally(
         skip_special_tokens: Whether to skip special tokens.
         spaces_between_special_tokens: Whether to add spaces between special
             tokens.
+        tokens_to_string: A converter prepared for this tokenizer and these
+            options, which can be reused across incremental decode steps.
 
     """
     new_token_id = all_input_ids[-1]
@@ -287,26 +308,14 @@ def detokenize_incrementally(
     # The prefix text is necessary only to defeat cleanup algorithms in
     # the decode which decide to add a space or not depending on the
     # surrounding ids.
-    if tokenizer.is_fast or not tokenizer.get_added_vocab():
-        prefix_text = tokenizer.convert_tokens_to_string(
-            output_tokens[prefix_offset - window_start : read_offset - window_start]
+    if tokens_to_string is None:
+        tokens_to_string = get_tokens_to_string(
+            tokenizer, skip_special_tokens, spaces_between_special_tokens
         )
-        new_text = tokenizer.convert_tokens_to_string(
-            output_tokens[prefix_offset - window_start :]
-        )
-    else:
-        prefix_text = _convert_tokens_to_string_with_added_encoders(
-            tokenizer,
-            output_tokens[prefix_offset - window_start : read_offset - window_start],
-            skip_special_tokens=skip_special_tokens,
-            spaces_between_special_tokens=spaces_between_special_tokens,
-        )
-        new_text = _convert_tokens_to_string_with_added_encoders(
-            tokenizer,
-            output_tokens[prefix_offset - window_start :],
-            skip_special_tokens=skip_special_tokens,
-            spaces_between_special_tokens=spaces_between_special_tokens,
-        )
+    prefix_text = tokens_to_string(
+        output_tokens[prefix_offset - window_start : read_offset - window_start]
+    )
+    new_text = tokens_to_string(output_tokens[prefix_offset - window_start :])
 
     if len(new_text) <= len(prefix_text) or new_text.endswith("�"):
         # utf-8 char at the end means it's a potential unfinished byte sequence
