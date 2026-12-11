@@ -576,9 +576,7 @@ def _run_flashinfer_autotune_dummy_runs(
             sample_hidden_states is not None
             and getattr(runner, "pooling_runner", None) is None
         ):
-            # The verifier can score draft positions as well as new tokens.
-            # Sampling is local to this rank and bounded by the step's token
-            # budget. Prefill-size buckets can allocate enormous vocab logits.
+            # Speculative verification can score multiple positions per request.
             max_sampling_rows = min(
                 max_tuning_tokens,
                 max(
