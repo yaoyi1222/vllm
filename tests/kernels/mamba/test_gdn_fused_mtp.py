@@ -449,11 +449,14 @@ def test_fused_model_path_matches_reference(
     not current_platform.is_cuda(), reason="The fused GDN prefill conv is CUDA only."
 )
 @pytest.mark.parametrize(
-    "seq_lens,query_lens,draft_tokens",
+    "seq_lens,query_lens,draft_tokens,num_decodes",
     [
-        pytest.param([96, 300, 7], [64, 300, 1], [-1, -1, -1], id="pure-prefill"),
+        pytest.param([96, 300, 7], [64, 300, 1], [-1, -1, -1], 0, id="pure-prefill"),
         pytest.param(
-            [128, 96, 40], [SPEC_TOKENS, 64, 1], [NUM_SPEC, -1, -1], id="prefill-mtp"
+            [1, 64, 300, 70], [1, 1, 300, 37], [-1] * 4, 2, id="decode-prefill"
+        ),
+        pytest.param(
+            [128, 96, 40], [SPEC_TOKENS, 64, 1], [NUM_SPEC, -1, -1], 0, id="prefill-mtp"
         ),
     ],
 )
@@ -463,10 +466,10 @@ def test_fused_prefill_conv_matches_stock(
     seq_lens: list[int],
     query_lens: list[int],
     draft_tokens: list[int],
+    num_decodes: int,
     beta_scale: float,
 ) -> None:
-    """Fused prefill conv in `_forward_core` matches the stock chain, alone and
-    next to MTP spec decodes."""
+    """Fused prefill convolution matches stock for pure and mixed batches."""
     gen = torch.Generator(device="cuda")
     gen.manual_seed(2)
     device = torch.device("cuda")
@@ -495,7 +498,7 @@ def test_fused_prefill_conv_matches_stock(
             ),
             num_decode_draft_tokens_cpu=torch.tensor(draft_tokens, dtype=torch.int32),
         )
-    assert metadata.num_prefills > 0 and metadata.num_decodes == 0
+    assert metadata.num_prefills > 0 and metadata.num_decodes == num_decodes
 
     pool_size = int(common.block_table_tensor.max().item()) + 1
     conv_state_shape, temporal_state_shape = (
