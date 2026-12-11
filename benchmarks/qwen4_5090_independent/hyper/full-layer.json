@@ -1,0 +1,246 @@
+{
+  "scope": "QwenGatedDeltaNetAttention._forward_core with convolution, prep, recurrent and chunk attention using projected inputs and live request states with checkpoint export disabled",
+  "order": "ABBA",
+  "warmups_per_arm_process": 16,
+  "samples_per_shape_per_arm_process": 7,
+  "batches": [
+    {
+      "arm": "stock",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "rows": [
+        {
+          "prefill": 3264,
+          "us": [
+            921.887993812561,
+            926.7839789390564,
+            927.1360039710999,
+            925.0879883766174,
+            923.8719940185547,
+            921.8559861183167,
+            922.432005405426
+          ],
+          "qkv_stride": [
+            12288,
+            1
+          ],
+          "ba_stride": [
+            64,
+            1
+          ],
+          "initial_inputs_sha256": "3223b78e97e9159c7c4c8c8453e43b1d26313384c19b2f3d82359fa8d92c0ee7"
+        },
+        {
+          "prefill": 4093,
+          "us": [
+            1023.6480236053467,
+            1027.616024017334,
+            1030.2720069885254,
+            1029.0559530258179,
+            1031.2639474868774,
+            1042.3680543899536,
+            1029.919981956482
+          ],
+          "qkv_stride": [
+            12288,
+            1
+          ],
+          "ba_stride": [
+            64,
+            1
+          ],
+          "initial_inputs_sha256": "6441cf2687c6d6c0001d317e7c554c01d1b692ccbf93e59e9941ad8d28a1db2e"
+        }
+      ],
+      "source_sha256": {
+        "qwen_gdn_linear_attn.py": "3cbb3dd20bf6b3cb2abfd462e7c734600eec64bd34f955563477fa19867e8366",
+        "causal_conv1d.py": "cdb56a56fbe1ef8a642d767937c312374ad5d100d86fe5a64750ad963886838b"
+      }
+    },
+    {
+      "arm": "candidate",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "rows": [
+        {
+          "prefill": 3264,
+          "us": [
+            911.4879965782166,
+            911.0400080680847,
+            914.2400026321411,
+            912.1919870376587,
+            910.1120233535767,
+            913.1199717521667,
+            910.975992679596
+          ],
+          "qkv_stride": [
+            12288,
+            1
+          ],
+          "ba_stride": [
+            64,
+            1
+          ],
+          "initial_inputs_sha256": "3223b78e97e9159c7c4c8c8453e43b1d26313384c19b2f3d82359fa8d92c0ee7"
+        },
+        {
+          "prefill": 4093,
+          "us": [
+            1009.0880393981934,
+            1013.759970664978,
+            1016.9919729232788,
+            1012.2560262680054,
+            1024.9279737472534,
+            1017.4720287322998,
+            1018.623948097229
+          ],
+          "qkv_stride": [
+            12288,
+            1
+          ],
+          "ba_stride": [
+            64,
+            1
+          ],
+          "initial_inputs_sha256": "6441cf2687c6d6c0001d317e7c554c01d1b692ccbf93e59e9941ad8d28a1db2e"
+        }
+      ],
+      "source_sha256": {
+        "qwen_gdn_linear_attn.py": "6fe36a53f165ea271d8710fdcc7b47ffa211b8833c535de83afa7ccbe64df077",
+        "causal_conv1d.py": "e49cf8aebe873d5592ee2b78d6bd7213b9ed1dcefd74e05fd1ea1335bde8ab3a"
+      }
+    },
+    {
+      "arm": "candidate",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "rows": [
+        {
+          "prefill": 3264,
+          "us": [
+            918.5280203819275,
+            918.0160164833069,
+            914.8480296134949,
+            959.7439765930176,
+            950.8479833602905,
+            916.0320162773132,
+            955.9040069580078
+          ],
+          "qkv_stride": [
+            12288,
+            1
+          ],
+          "ba_stride": [
+            64,
+            1
+          ],
+          "initial_inputs_sha256": "3223b78e97e9159c7c4c8c8453e43b1d26313384c19b2f3d82359fa8d92c0ee7"
+        },
+        {
+          "prefill": 4093,
+          "us": [
+            1015.1040554046631,
+            1016.2559747695923,
+            1014.6880149841309,
+            1014.3359899520874,
+            1017.408013343811,
+            1006.5920352935791,
+            1009.0880393981934
+          ],
+          "qkv_stride": [
+            12288,
+            1
+          ],
+          "ba_stride": [
+            64,
+            1
+          ],
+          "initial_inputs_sha256": "6441cf2687c6d6c0001d317e7c554c01d1b692ccbf93e59e9941ad8d28a1db2e"
+        }
+      ],
+      "source_sha256": {
+        "qwen_gdn_linear_attn.py": "6fe36a53f165ea271d8710fdcc7b47ffa211b8833c535de83afa7ccbe64df077",
+        "causal_conv1d.py": "e49cf8aebe873d5592ee2b78d6bd7213b9ed1dcefd74e05fd1ea1335bde8ab3a"
+      }
+    },
+    {
+      "arm": "stock",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "rows": [
+        {
+          "prefill": 3264,
+          "us": [
+            924.9280095100403,
+            933.3760142326355,
+            927.3599982261658,
+            927.7439713478088,
+            923.2640266418457,
+            925.2480268478394,
+            924.8639941215515
+          ],
+          "qkv_stride": [
+            12288,
+            1
+          ],
+          "ba_stride": [
+            64,
+            1
+          ],
+          "initial_inputs_sha256": "3223b78e97e9159c7c4c8c8453e43b1d26313384c19b2f3d82359fa8d92c0ee7"
+        },
+        {
+          "prefill": 4093,
+          "us": [
+            1019.10400390625,
+            1022.752046585083,
+            1016.7679786682129,
+            1026.3359546661377,
+            1029.4079780578613,
+            1031.5200090408325,
+            1037.4399423599243
+          ],
+          "qkv_stride": [
+            12288,
+            1
+          ],
+          "ba_stride": [
+            64,
+            1
+          ],
+          "initial_inputs_sha256": "6441cf2687c6d6c0001d317e7c554c01d1b692ccbf93e59e9941ad8d28a1db2e"
+        }
+      ],
+      "source_sha256": {
+        "qwen_gdn_linear_attn.py": "3cbb3dd20bf6b3cb2abfd462e7c734600eec64bd34f955563477fa19867e8366",
+        "causal_conv1d.py": "cdb56a56fbe1ef8a642d767937c312374ad5d100d86fe5a64750ad963886838b"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "decodes": 3,
+      "prefill": 3264,
+      "median_us": {
+        "stock": 925.0079989433289,
+        "candidate": 914.544016122818
+      },
+      "speedup": 1.0114417487141545,
+      "max_abs_diff": {
+        "attention_output": 0.000244140625,
+        "conv_state": 0.0,
+        "ssm_state": 0.0009765625
+      }
+    },
+    {
+      "decodes": 3,
+      "prefill": 4093,
+      "median_us": {
+        "stock": 1029.2319655418396,
+        "candidate": 1014.896035194397
+      },
+      "speedup": 1.014125516161561,
+      "max_abs_diff": {
+        "attention_output": 0.000244140625,
+        "conv_state": 0.0,
+        "ssm_state": 0.00048828125
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "pair_count": 30,
+  "elements": 3932160,
+  "scale_bytes": 122880,
+  "nonfinite": 0,
+  "not_exactly_representable_bf16": 0,
+  "scale_exponent_range": [
+    -29,
+    -8
+  ],
+  "max_abs": 0.9375,
+  "incremental_weight_bytes_if_expanded": 3932160,
+  "weights_and_scales_sha256_sorted_by_key": "9f12f76b88a80c9a54d9cbb7b89fe3cf060f924b29212937ca17e03182167339"
+}
